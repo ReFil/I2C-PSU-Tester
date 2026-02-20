@@ -1,0 +1,1944 @@
+
+button.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .init:
+
+00000000 <InterruptVector>:
+	void InterruptVector()         __attribute__((naked)) __attribute((section(".init"))) __attribute((weak,alias("InterruptVectorDefault"))) __attribute((naked));
+	void InterruptVectorDefault()  __attribute__((naked)) __attribute((section(".init"))) __attribute((naked));
+	void InterruptVectorDefault( void )
+	{
+		#if !defined(FUNCONF_TINYVECTOR) || !FUNCONF_TINYVECTOR
+			asm volatile( DEFAULT_INTERRUPT_VECTOR_CONTENTS );
+   0:	72e0006f          	j	72e <handle_reset>
+   4:	00000000          	.word	0x00000000
+   8:	000007ec          	.word	0x000007ec
+   c:	000007a0          	.word	0x000007a0
+	...
+  30:	000007a0          	.word	0x000007a0
+  34:	00000000          	.word	0x00000000
+  38:	000007a0          	.word	0x000007a0
+  3c:	00000000          	.word	0x00000000
+  40:	000007a0          	.word	0x000007a0
+  44:	000007a0          	.word	0x000007a0
+  48:	000007a0          	.word	0x000007a0
+  4c:	000007a0          	.word	0x000007a0
+  50:	00000d6e          	.word	0x00000d6e
+  54:	000007a0          	.word	0x000007a0
+  58:	000007a0          	.word	0x000007a0
+  5c:	000007a0          	.word	0x000007a0
+  60:	000007a0          	.word	0x000007a0
+  64:	000007a0          	.word	0x000007a0
+  68:	000007a0          	.word	0x000007a0
+  6c:	000007a0          	.word	0x000007a0
+  70:	000007a0          	.word	0x000007a0
+  74:	000007a0          	.word	0x000007a0
+  78:	000007a0          	.word	0x000007a0
+  7c:	000007a0          	.word	0x000007a0
+  80:	000007a0          	.word	0x000007a0
+  84:	000007a0          	.word	0x000007a0
+  88:	000007a0          	.word	0x000007a0
+  8c:	000007a0          	.word	0x000007a0
+  90:	000007a0          	.word	0x000007a0
+  94:	000007a0          	.word	0x000007a0
+  98:	000007a0          	.word	0x000007a0
+  9c:	0000                	unimp
+	...
+
+Disassembly of section .text:
+
+000000a0 <__divsi3>:
+  a0:	02054e63          	bltz	a0,dc <__umodsi3+0x8>
+  a4:	0405c363          	bltz	a1,ea <__umodsi3+0x16>
+
+000000a8 <__hidden___udivsi3>:
+  a8:	862e                	mv	a2,a1
+  aa:	85aa                	mv	a1,a0
+  ac:	557d                	li	a0,-1
+  ae:	c215                	beqz	a2,d2 <__hidden___udivsi3+0x2a>
+  b0:	4685                	li	a3,1
+  b2:	00b67863          	bgeu	a2,a1,c2 <__hidden___udivsi3+0x1a>
+  b6:	00c05663          	blez	a2,c2 <__hidden___udivsi3+0x1a>
+  ba:	0606                	slli	a2,a2,0x1
+  bc:	0686                	slli	a3,a3,0x1
+  be:	feb66ce3          	bltu	a2,a1,b6 <__hidden___udivsi3+0xe>
+  c2:	4501                	li	a0,0
+  c4:	00c5e463          	bltu	a1,a2,cc <__hidden___udivsi3+0x24>
+  c8:	8d91                	sub	a1,a1,a2
+  ca:	8d55                	or	a0,a0,a3
+  cc:	8285                	srli	a3,a3,0x1
+  ce:	8205                	srli	a2,a2,0x1
+  d0:	faf5                	bnez	a3,c4 <__hidden___udivsi3+0x1c>
+  d2:	8082                	ret
+
+000000d4 <__umodsi3>:
+  d4:	8286                	mv	t0,ra
+  d6:	3fc9                	jal	a8 <__hidden___udivsi3>
+  d8:	852e                	mv	a0,a1
+  da:	8282                	jr	t0
+  dc:	40a00533          	neg	a0,a0
+  e0:	00b04763          	bgtz	a1,ee <__umodsi3+0x1a>
+  e4:	40b005b3          	neg	a1,a1
+  e8:	b7c1                	j	a8 <__hidden___udivsi3>
+  ea:	40b005b3          	neg	a1,a1
+  ee:	8286                	mv	t0,ra
+  f0:	3f65                	jal	a8 <__hidden___udivsi3>
+  f2:	40a00533          	neg	a0,a0
+  f6:	8282                	jr	t0
+
+000000f8 <__modsi3>:
+  f8:	8286                	mv	t0,ra
+  fa:	0005c763          	bltz	a1,108 <__modsi3+0x10>
+  fe:	00054963          	bltz	a0,110 <__modsi3+0x18>
+ 102:	375d                	jal	a8 <__hidden___udivsi3>
+ 104:	852e                	mv	a0,a1
+ 106:	8282                	jr	t0
+ 108:	40b005b3          	neg	a1,a1
+ 10c:	fe055be3          	bgez	a0,102 <__modsi3+0xa>
+ 110:	40a00533          	neg	a0,a0
+ 114:	3f51                	jal	a8 <__hidden___udivsi3>
+ 116:	40b00533          	neg	a0,a1
+ 11a:	8282                	jr	t0
+	...
+
+0000011e <mini_pad>:
+	if(pad_to == 0) pad_to = len;
+ 11e:	c699                	beqz	a3,12c <mini_pad+0xe>
+	int overflow = 0;
+ 120:	4301                	li	t1,0
+	if(len > pad_to) {
+ 122:	00b6d763          	bge	a3,a1,130 <mini_pad+0x12>
+		len = pad_to;
+ 126:	85b6                	mv	a1,a3
+		overflow = 1;
+ 128:	4305                	li	t1,1
+ 12a:	a019                	j	130 <mini_pad+0x12>
+	int overflow = 0;
+ 12c:	4301                	li	t1,0
+	if(pad_to == 0) pad_to = len;
+ 12e:	86ae                	mv	a3,a1
+	for(i = pad_to - len; i > 0; i --) {
+ 130:	8e8d                	sub	a3,a3,a1
+	char * pbuffer = buffer;
+ 132:	87ba                	mv	a5,a4
+ 134:	00e683b3          	add	t2,a3,a4
+	for(i = pad_to - len; i > 0; i --) {
+ 138:	40f382b3          	sub	t0,t2,a5
+ 13c:	04504a63          	bgtz	t0,190 <mini_pad+0x72>
+ 140:	fff6c793          	not	a5,a3
+ 144:	87fd                	srai	a5,a5,0x1f
+ 146:	8efd                	and	a3,a3,a5
+ 148:	96ba                	add	a3,a3,a4
+ 14a:	4781                	li	a5,0
+	for(i = len; i > 0; i --) {
+ 14c:	40f58633          	sub	a2,a1,a5
+ 150:	00f682b3          	add	t0,a3,a5
+ 154:	04c04263          	bgtz	a2,198 <mini_pad+0x7a>
+ 158:	fff5c793          	not	a5,a1
+ 15c:	87fd                	srai	a5,a5,0x1f
+ 15e:	8dfd                	and	a1,a1,a5
+ 160:	95b6                	add	a1,a1,a3
+	len = pbuffer - buffer;
+ 162:	40e58533          	sub	a0,a1,a4
+	if(overflow) {
+ 166:	02030463          	beqz	t1,18e <mini_pad+0x70>
+		for (i = 0; i < 3 && pbuffer > buffer; i ++) {
+ 16a:	02b77263          	bgeu	a4,a1,18e <mini_pad+0x70>
+			*(pbuffer-- - 1) = '*';
+ 16e:	02a00793          	li	a5,42
+ 172:	fef58fa3          	sb	a5,-1(a1)
+ 176:	fff58693          	addi	a3,a1,-1
+		for (i = 0; i < 3 && pbuffer > buffer; i ++) {
+ 17a:	00d77a63          	bgeu	a4,a3,18e <mini_pad+0x70>
+			*(pbuffer-- - 1) = '*';
+ 17e:	fef58f23          	sb	a5,-2(a1)
+ 182:	ffe58693          	addi	a3,a1,-2
+		for (i = 0; i < 3 && pbuffer > buffer; i ++) {
+ 186:	00d77463          	bgeu	a4,a3,18e <mini_pad+0x70>
+			*(pbuffer-- - 1) = '*';
+ 18a:	fef58ea3          	sb	a5,-3(a1)
+}
+ 18e:	8082                	ret
+		*(pbuffer++) = pad_char;
+ 190:	0785                	addi	a5,a5,1
+ 192:	fec78fa3          	sb	a2,-1(a5)
+	for(i = pad_to - len; i > 0; i --) {
+ 196:	b74d                	j	138 <mini_pad+0x1a>
+		*(pbuffer++) = *(ptr++);
+ 198:	00f50633          	add	a2,a0,a5
+ 19c:	00064603          	lbu	a2,0(a2)
+ 1a0:	0785                	addi	a5,a5,1
+ 1a2:	00c28023          	sb	a2,0(t0)
+	for(i = len; i > 0; i --) {
+ 1a6:	b75d                	j	14c <mini_pad+0x2e>
+
+000001a8 <_puts>:
+{
+ 1a8:	832a                	mv	t1,a0
+ 1aa:	852e                	mv	a0,a1
+	if(!buf) return len;
+ 1ac:	ce01                	beqz	a2,1c4 <_puts+0x1c>
+	char * p0 = b->buffer;
+ 1ae:	00062283          	lw	t0,0(a2)
+	for (i = 0; i < len; i++) {
+ 1b2:	4701                	li	a4,0
+		if(b->pbuffer == b->buffer + b->buffer_len - 1) {
+ 1b4:	425c                	lw	a5,4(a2)
+	for (i = 0; i < len; i++) {
+ 1b6:	00a74863          	blt	a4,a0,1c6 <_puts+0x1e>
+	*(b->pbuffer) = 0;
+ 1ba:	00078023          	sb	zero,0(a5)
+	return b->pbuffer - p0;
+ 1be:	4248                	lw	a0,4(a2)
+ 1c0:	40550533          	sub	a0,a0,t0
+}
+ 1c4:	8082                	ret
+		if(b->pbuffer == b->buffer + b->buffer_len - 1) {
+ 1c6:	460c                	lw	a1,8(a2)
+ 1c8:	4214                	lw	a3,0(a2)
+ 1ca:	15fd                	addi	a1,a1,-1
+ 1cc:	96ae                	add	a3,a3,a1
+ 1ce:	fed786e3          	beq	a5,a3,1ba <_puts+0x12>
+		*(b->pbuffer ++) = s[i];
+ 1d2:	00178693          	addi	a3,a5,1
+ 1d6:	c254                	sw	a3,4(a2)
+ 1d8:	00e306b3          	add	a3,t1,a4
+ 1dc:	0006c683          	lbu	a3,0(a3)
+	for (i = 0; i < len; i++) {
+ 1e0:	0705                	addi	a4,a4,1
+		*(b->pbuffer ++) = s[i];
+ 1e2:	00d78023          	sb	a3,0(a5)
+	for (i = 0; i < len; i++) {
+ 1e6:	b7f9                	j	1b4 <_puts+0xc>
+
+000001e8 <PrintHex>:
+	while( (*DMDATA0) & 0x80 );
+ 1e8:	e00007b7          	lui	a5,0xe0000
+ 1ec:	0f478793          	addi	a5,a5,244 # e00000f4 <_eusrstack+0xbffff8f4>
+ 1f0:	4398                	lw	a4,0(a5)
+ 1f2:	08077713          	andi	a4,a4,128
+ 1f6:	ff6d                	bnez	a4,1f0 <PrintHex+0x8>
+	*DMDATA0 = 0x78302088; //" 0x"
+ 1f8:	78302737          	lui	a4,0x78302
+ 1fc:	08870713          	addi	a4,a4,136 # 78302088 <_eusrstack+0x58301888>
+		while( (*DMDATA0) & 0x80 );
+ 200:	e00006b7          	lui	a3,0xe0000
+	*DMDATA0 = 0x78302088; //" 0x"
+ 204:	c398                	sw	a4,0(a5)
+		while( (*DMDATA0) & 0x80 );
+ 206:	0f468693          	addi	a3,a3,244 # e00000f4 <_eusrstack+0xbffff8f4>
+	for( shift = 28; shift >= 0; shift -= 4 )
+ 20a:	4771                	li	a4,28
+		s += ( s < 10 ) ? '0' : ('a' - 10);
+ 20c:	45a5                	li	a1,9
+	for( shift = 28; shift >= 0; shift -= 4 )
+ 20e:	5671                	li	a2,-4
+		while( (*DMDATA0) & 0x80 );
+ 210:	429c                	lw	a5,0(a3)
+ 212:	0807f793          	andi	a5,a5,128
+ 216:	ffed                	bnez	a5,210 <PrintHex+0x28>
+		int s = (n>>shift) & 0xf;
+ 218:	00e55333          	srl	t1,a0,a4
+ 21c:	00f37313          	andi	t1,t1,15
+		s += ( s < 10 ) ? '0' : ('a' - 10);
+ 220:	0065b7b3          	sltu	a5,a1,t1
+ 224:	40f007b3          	neg	a5,a5
+ 228:	0277f793          	andi	a5,a5,39
+ 22c:	03078793          	addi	a5,a5,48
+ 230:	979a                	add	a5,a5,t1
+		*DMDATA0 = 0x85 | (s<<8); //" 0x"
+ 232:	07a2                	slli	a5,a5,0x8
+ 234:	0857e793          	ori	a5,a5,133
+ 238:	c29c                	sw	a5,0(a3)
+	for( shift = 28; shift >= 0; shift -= 4 )
+ 23a:	1771                	addi	a4,a4,-4
+ 23c:	fcc71ae3          	bne	a4,a2,210 <PrintHex+0x28>
+}
+ 240:	8082                	ret
+
+00000242 <DelaySysTick>:
+#endif
+
+void DelaySysTick( uint32_t n )
+{
+#if defined(CH32V003) || defined(CH32V00x)
+	uint32_t targend = SysTick->CNT + n;
+ 242:	e000f737          	lui	a4,0xe000f
+ 246:	471c                	lw	a5,8(a4)
+ 248:	953e                	add	a0,a0,a5
+	while( ((int32_t)( SysTick->CNT - targend )) < 0 );
+ 24a:	471c                	lw	a5,8(a4)
+ 24c:	8f89                	sub	a5,a5,a0
+ 24e:	fe07cee3          	bltz	a5,24a <DelaySysTick+0x8>
+	uint64_t targend = SysTick->CNT - n;
+	while( ((int64_t)( SysTick->CNT - targend )) > 0 );
+#else
+	#error DelaySysTick not defined.
+#endif
+}
+ 252:	8082                	ret
+
+00000254 <mini_itoa.part.0>:
+int mini_itoa(long value, unsigned int radix, int uppercase, int unsig, char *buffer)
+ 254:	1101                	addi	sp,sp,-32
+ 256:	ce06                	sw	ra,28(sp)
+ 258:	cc22                	sw	s0,24(sp)
+ 25a:	ca26                	sw	s1,20(sp)
+	int	negative = 0;
+ 25c:	c002                	sw	zero,0(sp)
+int mini_itoa(long value, unsigned int radix, int uppercase, int unsig, char *buffer)
+ 25e:	832a                	mv	t1,a0
+	if (value < 0 && !unsig) {
+ 260:	00055763          	bgez	a0,26e <mini_itoa.part.0+0x1a>
+ 264:	e689                	bnez	a3,26e <mini_itoa.part.0+0x1a>
+		negative = 1;
+ 266:	4785                	li	a5,1
+		value = -value;
+ 268:	40a00333          	neg	t1,a0
+		negative = 1;
+ 26c:	c03e                	sw	a5,0(sp)
+ 26e:	8a05                	andi	a2,a2,1
+ 270:	06100413          	li	s0,97
+ 274:	c219                	beqz	a2,27a <mini_itoa.part.0+0x26>
+ 276:	04100413          	li	s0,65
+	int	negative = 0;
+ 27a:	84ba                	mv	s1,a4
+		*(pbuffer++) = (digit < 10 ? '0' + digit : (uppercase ? 'A' : 'a') + digit - 10);
+ 27c:	1459                	addi	s0,s0,-10
+		int digit = value % radix;
+ 27e:	851a                	mv	a0,t1
+ 280:	c83a                	sw	a4,16(sp)
+ 282:	c21a                	sw	t1,4(sp)
+ 284:	c62e                	sw	a1,12(sp)
+ 286:	c41a                	sw	t1,8(sp)
+ 288:	35b1                	jal	d4 <__umodsi3>
+		*(pbuffer++) = (digit < 10 ? '0' + digit : (uppercase ? 'A' : 'a') + digit - 10);
+ 28a:	47a5                	li	a5,9
+ 28c:	4322                	lw	t1,8(sp)
+ 28e:	45b2                	lw	a1,12(sp)
+ 290:	4742                	lw	a4,16(sp)
+ 292:	0ff57693          	zext.b	a3,a0
+ 296:	06a7e163          	bltu	a5,a0,2f8 <mini_itoa.part.0+0xa4>
+ 29a:	03068693          	addi	a3,a3,48
+ 29e:	0ff6f693          	zext.b	a3,a3
+ 2a2:	00148793          	addi	a5,s1,1
+ 2a6:	00d48023          	sb	a3,0(s1)
+		value /= radix;
+ 2aa:	851a                	mv	a0,t1
+ 2ac:	c83a                	sw	a4,16(sp)
+		*(pbuffer++) = (digit < 10 ? '0' + digit : (uppercase ? 'A' : 'a') + digit - 10);
+ 2ae:	c63e                	sw	a5,12(sp)
+		value /= radix;
+ 2b0:	c42e                	sw	a1,8(sp)
+ 2b2:	3bdd                	jal	a8 <__hidden___udivsi3>
+	} while (value > 0);
+ 2b4:	4692                	lw	a3,4(sp)
+ 2b6:	45a2                	lw	a1,8(sp)
+ 2b8:	47b2                	lw	a5,12(sp)
+ 2ba:	4742                	lw	a4,16(sp)
+		value /= radix;
+ 2bc:	832a                	mv	t1,a0
+	} while (value > 0);
+ 2be:	02b6fb63          	bgeu	a3,a1,2f4 <mini_itoa.part.0+0xa0>
+	if (negative)
+ 2c2:	4682                	lw	a3,0(sp)
+ 2c4:	c699                	beqz	a3,2d2 <mini_itoa.part.0+0x7e>
+		*(pbuffer++) = '-';
+ 2c6:	02d00693          	li	a3,45
+ 2ca:	00d78023          	sb	a3,0(a5)
+ 2ce:	00248793          	addi	a5,s1,2
+	len = (pbuffer - buffer);
+ 2d2:	40e78533          	sub	a0,a5,a4
+	for (i = 0; i < len / 2; i++) {
+ 2d6:	01f55693          	srli	a3,a0,0x1f
+ 2da:	96aa                	add	a3,a3,a0
+	*(pbuffer) = '\0';
+ 2dc:	00078023          	sb	zero,0(a5)
+	for (i = 0; i < len / 2; i++) {
+ 2e0:	8685                	srai	a3,a3,0x1
+ 2e2:	4601                	li	a2,0
+ 2e4:	17fd                	addi	a5,a5,-1
+ 2e6:	00d64b63          	blt	a2,a3,2fc <mini_itoa.part.0+0xa8>
+}
+ 2ea:	40f2                	lw	ra,28(sp)
+ 2ec:	4462                	lw	s0,24(sp)
+ 2ee:	44d2                	lw	s1,20(sp)
+ 2f0:	6105                	addi	sp,sp,32
+ 2f2:	8082                	ret
+		*(pbuffer++) = (digit < 10 ? '0' + digit : (uppercase ? 'A' : 'a') + digit - 10);
+ 2f4:	84be                	mv	s1,a5
+ 2f6:	b761                	j	27e <mini_itoa.part.0+0x2a>
+ 2f8:	96a2                	add	a3,a3,s0
+ 2fa:	b755                	j	29e <mini_itoa.part.0+0x4a>
+		char j = buffer[i];
+ 2fc:	00c705b3          	add	a1,a4,a2
+		buffer[i] = buffer[len-i-1];
+ 300:	0007c283          	lbu	t0,0(a5)
+		char j = buffer[i];
+ 304:	0005c303          	lbu	t1,0(a1)
+	for (i = 0; i < len / 2; i++) {
+ 308:	0605                	addi	a2,a2,1
+		buffer[i] = buffer[len-i-1];
+ 30a:	00558023          	sb	t0,0(a1)
+		buffer[len-i-1] = j;
+ 30e:	00678023          	sb	t1,0(a5)
+	for (i = 0; i < len / 2; i++) {
+ 312:	bfc9                	j	2e4 <mini_itoa.part.0+0x90>
+
+00000314 <i2c_error>:
+/// the bit flags
+/// @param none
+/// @return i2c_err_t error value
+static inline i2c_err_t i2c_error(void)
+{
+	if(I2C1->STAR1 & I2C_STAR1_BERR)  {I2C1->STAR1 &= ~I2C_STAR1_BERR;  return I2C_ERR_BERR;}
+ 314:	400057b7          	lui	a5,0x40005
+ 318:	4147d703          	lhu	a4,1044(a5) # 40005414 <_eusrstack+0x20004c14>
+ 31c:	40078793          	addi	a5,a5,1024
+ 320:	10077713          	andi	a4,a4,256
+ 324:	cb19                	beqz	a4,33a <i2c_error+0x26>
+ 326:	0147d703          	lhu	a4,20(a5)
+ 32a:	66c1                	lui	a3,0x10
+ 32c:	eff68693          	addi	a3,a3,-257 # feff <lib_i2c.c.bc9a9e73+0xceed>
+ 330:	8f75                	and	a4,a4,a3
+ 332:	00e79a23          	sh	a4,20(a5)
+ 336:	4505                	li	a0,1
+ 338:	8082                	ret
+	if(I2C1->STAR1 & I2C_STAR1_AF)    {I2C1->STAR1 &= ~I2C_STAR1_AF;    return I2C_ERR_NACK;}
+ 33a:	0147d703          	lhu	a4,20(a5)
+ 33e:	40077713          	andi	a4,a4,1024
+ 342:	cb19                	beqz	a4,358 <i2c_error+0x44>
+ 344:	0147d703          	lhu	a4,20(a5)
+ 348:	66c1                	lui	a3,0x10
+ 34a:	bff68693          	addi	a3,a3,-1025 # fbff <lib_i2c.c.bc9a9e73+0xcbed>
+ 34e:	8f75                	and	a4,a4,a3
+ 350:	00e79a23          	sh	a4,20(a5)
+ 354:	4509                	li	a0,2
+ 356:	8082                	ret
+	if(I2C1->STAR1 & I2C_STAR1_ARLO)  {I2C1->STAR1 &= ~I2C_STAR1_ARLO;  return I2C_ERR_ARLO;}
+ 358:	0147d703          	lhu	a4,20(a5)
+ 35c:	20077713          	andi	a4,a4,512
+ 360:	cb19                	beqz	a4,376 <i2c_error+0x62>
+ 362:	0147d703          	lhu	a4,20(a5)
+ 366:	66c1                	lui	a3,0x10
+ 368:	dff68693          	addi	a3,a3,-513 # fdff <lib_i2c.c.bc9a9e73+0xcded>
+ 36c:	8f75                	and	a4,a4,a3
+ 36e:	00e79a23          	sh	a4,20(a5)
+ 372:	450d                	li	a0,3
+ 374:	8082                	ret
+	if(I2C1->STAR1 & I2C_STAR1_OVR)   {I2C1->STAR1 &= ~I2C_STAR1_OVR;   return I2C_ERR_OVR;}
+ 376:	0147d703          	lhu	a4,20(a5)
+
+	return I2C_OK;
+ 37a:	4501                	li	a0,0
+	if(I2C1->STAR1 & I2C_STAR1_OVR)   {I2C1->STAR1 &= ~I2C_STAR1_OVR;   return I2C_ERR_OVR;}
+ 37c:	01471693          	slli	a3,a4,0x14
+ 380:	0006db63          	bgez	a3,396 <i2c_error+0x82>
+ 384:	0147d703          	lhu	a4,20(a5)
+ 388:	76fd                	lui	a3,0xfffff
+ 38a:	7ff68693          	addi	a3,a3,2047 # fffff7ff <_eusrstack+0xdfffefff>
+ 38e:	8f75                	and	a4,a4,a3
+ 390:	00e79a23          	sh	a4,20(a5)
+ 394:	4511                	li	a0,4
+}
+ 396:	8082                	ret
+
+00000398 <i2c_send_addr.constprop.0>:
+
+i2c_err_t i2c_send_addr(const i2c_addr_rw_t rw, const i2c_device_t *dev)
+{
+	i2c_err_t i2c_ret = I2C_OK;
+	
+	if(dev->type == I2C_ADDR_7BIT)
+ 398:	c0418793          	addi	a5,gp,-1020 # 20000000 <dev>
+ 39c:	43d4                	lw	a3,4(a5)
+i2c_err_t i2c_send_addr(const i2c_addr_rw_t rw, const i2c_device_t *dev)
+ 39e:	1141                	addi	sp,sp,-16
+ 3a0:	c606                	sw	ra,12(sp)
+ 3a2:	c422                	sw	s0,8(sp)
+ 3a4:	c226                	sw	s1,4(sp)
+	if(dev->type == I2C_ADDR_7BIT)
+ 3a6:	c691                	beqz	a3,3b2 <i2c_send_addr.constprop.0+0x1a>
+			I2C1->DATAR = addr_7b | 0x01;
+			I2C_TIMEOUT_WAIT_FOR(!i2c_status(I2C_EVENT_MASTER_RECEIVER_MODE_SELECTED), i2c_ret);
+		}
+	}
+
+	if(dev->type == I2C_ADDR_10BIT)
+ 3a8:	4705                	li	a4,1
+ 3aa:	08e68263          	beq	a3,a4,42e <i2c_send_addr.constprop.0+0x96>
+		}
+
+		if(rw == I2C_READ)
+		{
+			I2C1->DATAR = addr_10b_u | 0x01;
+			I2C_TIMEOUT_WAIT_FOR(!i2c_status(I2C_EVENT_MASTER_RECEIVER_MODE_SELECTED), i2c_ret);
+ 3ae:	4501                	li	a0,0
+ 3b0:	a885                	j	420 <i2c_send_addr.constprop.0+0x88>
+		uint8_t addr_7b = (dev->addr << 1);
+ 3b2:	0087d703          	lhu	a4,8(a5)
+			I2C_TIMEOUT_WAIT_FOR(!i2c_status(I2C_EVENT_MASTER_RECEIVER_MODE_SELECTED), i2c_ret);
+ 3b6:	c141a683          	lw	a3,-1004(gp) # 20000010 <_i2c_timeout>
+		uint8_t addr_7b = (dev->addr << 1);
+ 3ba:	0706                	slli	a4,a4,0x1
+ 3bc:	400057b7          	lui	a5,0x40005
+		if(rw == I2C_WRITE)
+ 3c0:	4605                	li	a2,1
+		uint8_t addr_7b = (dev->addr << 1);
+ 3c2:	0ff77713          	zext.b	a4,a4
+ 3c6:	40078793          	addi	a5,a5,1024 # 40005400 <_eusrstack+0x20004c00>
+		if(rw == I2C_WRITE)
+ 3ca:	02c50663          	beq	a0,a2,3f6 <i2c_send_addr.constprop.0+0x5e>
+			I2C1->DATAR = addr_7b | 0x01;
+ 3ce:	8f51                	or	a4,a4,a2
+	return (status & status_mask) == status_mask; 
+ 3d0:	00030637          	lui	a2,0x30
+ 3d4:	00e79823          	sh	a4,16(a5)
+ 3d8:	0609                	addi	a2,a2,2 # 30002 <lib_i2c.c.bc9a9e73+0x2cff0>
+	uint32_t status = (uint32_t)I2C1->STAR1 | (uint32_t)(I2C1->STAR2 << 16);
+ 3da:	0147d583          	lhu	a1,20(a5)
+ 3de:	0187d703          	lhu	a4,24(a5)
+ 3e2:	0742                	slli	a4,a4,0x10
+ 3e4:	8f4d                	or	a4,a4,a1
+	return (status & status_mask) == status_mask; 
+ 3e6:	8f71                	and	a4,a4,a2
+			I2C_TIMEOUT_WAIT_FOR(!i2c_status(I2C_EVENT_MASTER_RECEIVER_MODE_SELECTED), i2c_ret);
+ 3e8:	fcc703e3          	beq	a4,a2,3ae <i2c_send_addr.constprop.0+0x16>
+ 3ec:	fff68713          	addi	a4,a3,-1
+ 3f0:	c68d                	beqz	a3,41a <i2c_send_addr.constprop.0+0x82>
+ 3f2:	86ba                	mv	a3,a4
+ 3f4:	b7dd                	j	3da <i2c_send_addr.constprop.0+0x42>
+ 3f6:	00070637          	lui	a2,0x70
+			I2C1->DATAR = addr_7b & 0xFE;
+ 3fa:	00e79823          	sh	a4,16(a5)
+ 3fe:	08260613          	addi	a2,a2,130 # 70082 <lib_i2c.c.bc9a9e73+0x6d070>
+	uint32_t status = (uint32_t)I2C1->STAR1 | (uint32_t)(I2C1->STAR2 << 16);
+ 402:	0147d583          	lhu	a1,20(a5)
+ 406:	0187d703          	lhu	a4,24(a5)
+ 40a:	0742                	slli	a4,a4,0x10
+ 40c:	8f4d                	or	a4,a4,a1
+	return (status & status_mask) == status_mask; 
+ 40e:	8f71                	and	a4,a4,a2
+			I2C_TIMEOUT_WAIT_FOR(!i2c_status(I2C_EVENT_MASTER_TRANSMITTER_MODE_SELECTED), i2c_ret);
+ 410:	f8c70fe3          	beq	a4,a2,3ae <i2c_send_addr.constprop.0+0x16>
+ 414:	fff68713          	addi	a4,a3,-1
+ 418:	ea89                	bnez	a3,42a <i2c_send_addr.constprop.0+0x92>
+/// @return i2c_err_t error value
+__attribute__((always_inline))
+static inline uint32_t i2c_get_busy_error(void)
+{
+
+	i2c_err_t i2c_err = i2c_error();
+ 41a:	3ded                	jal	314 <i2c_error>
+	if(i2c_err == I2C_OK) i2c_err = I2C_ERR_BUSY;
+ 41c:	e111                	bnez	a0,420 <i2c_send_addr.constprop.0+0x88>
+ 41e:	4515                	li	a0,5
+			if(i2c_ret != I2C_OK || (i2c_ret = i2c_error()) != I2C_OK) return i2c_ret;
+		}
+	}
+
+	return i2c_ret;
+}
+ 420:	40b2                	lw	ra,12(sp)
+ 422:	4422                	lw	s0,8(sp)
+ 424:	4492                	lw	s1,4(sp)
+ 426:	0141                	addi	sp,sp,16
+ 428:	8082                	ret
+			I2C_TIMEOUT_WAIT_FOR(!i2c_status(I2C_EVENT_MASTER_TRANSMITTER_MODE_SELECTED), i2c_ret);
+ 42a:	86ba                	mv	a3,a4
+ 42c:	bfd9                	j	402 <i2c_send_addr.constprop.0+0x6a>
+		uint8_t addr_10b_u = 0xF0 | ((dev->addr >> 7) & 0x06);
+ 42e:	0087d703          	lhu	a4,8(a5)
+			I2C_TIMEOUT_WAIT_FOR(!i2c_status(I2C_EVENT_MASTER_TRANSMITTER_MODE_SELECTED), i2c_ret);
+ 432:	40005437          	lui	s0,0x40005
+		uint8_t addr_10b_u = 0xF0 | ((dev->addr >> 7) & 0x06);
+ 436:	00775793          	srli	a5,a4,0x7
+			I2C_TIMEOUT_WAIT_FOR(!i2c_status(I2C_EVENT_MASTER_TRANSMITTER_MODE_SELECTED), i2c_ret);
+ 43a:	c141a483          	lw	s1,-1004(gp) # 20000010 <_i2c_timeout>
+		uint8_t addr_10b_u = 0xF0 | ((dev->addr >> 7) & 0x06);
+ 43e:	8b99                	andi	a5,a5,6
+ 440:	40040413          	addi	s0,s0,1024 # 40005400 <_eusrstack+0x20004c00>
+		if(rw == I2C_WRITE)
+ 444:	06d51363          	bne	a0,a3,4aa <i2c_send_addr.constprop.0+0x112>
+			I2C1->DATAR = addr_10b_u;
+ 448:	0f07e793          	ori	a5,a5,240
+ 44c:	00f41823          	sh	a5,16(s0)
+			I2C_TIMEOUT_WAIT_FOR(!(I2C1->STAR1 & I2C_STAR1_ADD10), i2c_ret);
+ 450:	86a6                	mv	a3,s1
+ 452:	01445783          	lhu	a5,20(s0)
+ 456:	8ba1                	andi	a5,a5,8
+ 458:	cf9d                	beqz	a5,496 <i2c_send_addr.constprop.0+0xfe>
+ 45a:	c03a                	sw	a4,0(sp)
+			if(i2c_ret != I2C_OK || (i2c_ret = i2c_error()) != I2C_OK) return i2c_ret;
+ 45c:	3d65                	jal	314 <i2c_error>
+ 45e:	f169                	bnez	a0,420 <i2c_send_addr.constprop.0+0x88>
+ 460:	4702                	lw	a4,0(sp)
+	uint32_t status = (uint32_t)I2C1->STAR1 | (uint32_t)(I2C1->STAR2 << 16);
+ 462:	400056b7          	lui	a3,0x40005
+ 466:	40068693          	addi	a3,a3,1024 # 40005400 <_eusrstack+0x20004c00>
+ 46a:	0ff77713          	zext.b	a4,a4
+			I2C1->DATAR = addr_10b_l;
+ 46e:	00e41823          	sh	a4,16(s0)
+	return (status & status_mask) == status_mask; 
+ 472:	00070737          	lui	a4,0x70
+ 476:	08270713          	addi	a4,a4,130 # 70082 <lib_i2c.c.bc9a9e73+0x6d070>
+	uint32_t status = (uint32_t)I2C1->STAR1 | (uint32_t)(I2C1->STAR2 << 16);
+ 47a:	0146d603          	lhu	a2,20(a3)
+ 47e:	0186d783          	lhu	a5,24(a3)
+ 482:	07c2                	slli	a5,a5,0x10
+ 484:	8fd1                	or	a5,a5,a2
+	return (status & status_mask) == status_mask; 
+ 486:	8ff9                	and	a5,a5,a4
+			I2C_TIMEOUT_WAIT_FOR(!i2c_status(I2C_EVENT_MASTER_TRANSMITTER_MODE_SELECTED), i2c_ret);
+ 488:	00e79c63          	bne	a5,a4,4a0 <i2c_send_addr.constprop.0+0x108>
+}
+ 48c:	4422                	lw	s0,8(sp)
+ 48e:	40b2                	lw	ra,12(sp)
+ 490:	4492                	lw	s1,4(sp)
+ 492:	0141                	addi	sp,sp,16
+			if(i2c_ret != I2C_OK || (i2c_ret = i2c_error()) != I2C_OK) return i2c_ret;
+ 494:	b541                	j	314 <i2c_error>
+			I2C_TIMEOUT_WAIT_FOR(!(I2C1->STAR1 & I2C_STAR1_ADD10), i2c_ret);
+ 496:	fff68793          	addi	a5,a3,-1
+ 49a:	d2c1                	beqz	a3,41a <i2c_send_addr.constprop.0+0x82>
+ 49c:	86be                	mv	a3,a5
+ 49e:	bf55                	j	452 <i2c_send_addr.constprop.0+0xba>
+			I2C_TIMEOUT_WAIT_FOR(!i2c_status(I2C_EVENT_MASTER_TRANSMITTER_MODE_SELECTED), i2c_ret);
+ 4a0:	fff48793          	addi	a5,s1,-1
+ 4a4:	d8bd                	beqz	s1,41a <i2c_send_addr.constprop.0+0x82>
+ 4a6:	84be                	mv	s1,a5
+ 4a8:	bfc9                	j	47a <i2c_send_addr.constprop.0+0xe2>
+			I2C1->DATAR = addr_10b_u | 0x01;
+ 4aa:	0f17e793          	ori	a5,a5,241
+ 4ae:	00030737          	lui	a4,0x30
+ 4b2:	00f41823          	sh	a5,16(s0)
+ 4b6:	0709                	addi	a4,a4,2 # 30002 <lib_i2c.c.bc9a9e73+0x2cff0>
+	uint32_t status = (uint32_t)I2C1->STAR1 | (uint32_t)(I2C1->STAR2 << 16);
+ 4b8:	01445683          	lhu	a3,20(s0)
+ 4bc:	01845783          	lhu	a5,24(s0)
+ 4c0:	07c2                	slli	a5,a5,0x10
+ 4c2:	8fd5                	or	a5,a5,a3
+	return (status & status_mask) == status_mask; 
+ 4c4:	8ff9                	and	a5,a5,a4
+			I2C_TIMEOUT_WAIT_FOR(!i2c_status(I2C_EVENT_MASTER_RECEIVER_MODE_SELECTED), i2c_ret);
+ 4c6:	fce783e3          	beq	a5,a4,48c <i2c_send_addr.constprop.0+0xf4>
+ 4ca:	fff48793          	addi	a5,s1,-1
+ 4ce:	d4b1                	beqz	s1,41a <i2c_send_addr.constprop.0+0x82>
+ 4d0:	84be                	mv	s1,a5
+ 4d2:	b7dd                	j	4b8 <i2c_send_addr.constprop.0+0x120>
+
+000004d4 <i2c_write_reg.constprop.0>:
+
+	return i2c_ret;
+}
+
+
+i2c_err_t i2c_write_reg(const i2c_device_t *dev,    const uint32_t reg,
+ 4d4:	1131                	addi	sp,sp,-20
+ 4d6:	c622                	sw	s0,12(sp)
+/// @return i2c_err_t, I2C_OK if the bus is ready
+__attribute__((always_inline))
+static inline i2c_err_t i2c_wait()
+{
+	i2c_err_t i2c_ret = I2C_OK;
+	I2C_TIMEOUT_WAIT_FOR((I2C1->STAR2 & I2C_STAR2_BUSY), i2c_ret);
+ 4d8:	c141a403          	lw	s0,-1004(gp) # 20000010 <_i2c_timeout>
+ 4dc:	400057b7          	lui	a5,0x40005
+ 4e0:	c806                	sw	ra,16(sp)
+ 4e2:	c426                	sw	s1,8(sp)
+ 4e4:	c02a                	sw	a0,0(sp)
+ 4e6:	86a2                	mv	a3,s0
+ 4e8:	40078793          	addi	a5,a5,1024 # 40005400 <_eusrstack+0x20004c00>
+ 4ec:	0187d703          	lhu	a4,24(a5)
+ 4f0:	8b09                	andi	a4,a4,2
+ 4f2:	e361                	bnez	a4,5b2 <i2c_write_reg.constprop.0+0xde>
+/// @return None
+__attribute__((always_inline))
+static inline void i2c_start()
+{
+	// Send a START Signal and wait for it to assert
+	I2C1->CTLR1 |= I2C_CTLR1_START;
+ 4f4:	0007d703          	lhu	a4,0(a5)
+	uint32_t status = (uint32_t)I2C1->STAR1 | (uint32_t)(I2C1->STAR2 << 16);
+ 4f8:	400056b7          	lui	a3,0x40005
+ 4fc:	40068693          	addi	a3,a3,1024 # 40005400 <_eusrstack+0x20004c00>
+	I2C1->CTLR1 |= I2C_CTLR1_START;
+ 500:	10076713          	ori	a4,a4,256
+ 504:	00e79023          	sh	a4,0(a5)
+	return (status & status_mask) == status_mask; 
+ 508:	00030737          	lui	a4,0x30
+ 50c:	0705                	addi	a4,a4,1 # 30001 <lib_i2c.c.bc9a9e73+0x2cfef>
+	uint32_t status = (uint32_t)I2C1->STAR1 | (uint32_t)(I2C1->STAR2 << 16);
+ 50e:	0146d603          	lhu	a2,20(a3)
+ 512:	0186d783          	lhu	a5,24(a3)
+ 516:	07c2                	slli	a5,a5,0x10
+ 518:	8fd1                	or	a5,a5,a2
+	return (status & status_mask) == status_mask; 
+ 51a:	8ff9                	and	a5,a5,a4
+	while(!i2c_status(I2C_EVENT_MASTER_MODE_SELECT));
+ 51c:	fee799e3          	bne	a5,a4,50e <i2c_write_reg.constprop.0+0x3a>
+{
+	// Wait for the I2C Bus the be Available
+	i2c_err_t i2c_ret = i2c_wait();
+
+	// Start the I2C Bus and send the Write Address byte
+	if(i2c_ret == I2C_OK) { i2c_start(); i2c_ret = i2c_send_addr(I2C_WRITE, dev); }
+ 520:	4505                	li	a0,1
+ 522:	3d9d                	jal	398 <i2c_send_addr.constprop.0>
+
+	// Send the register byte/s - MSBFirst
+	if(i2c_ret == I2C_OK)
+ 524:	e929                	bnez	a0,576 <i2c_write_reg.constprop.0+0xa2>
+	{
+		for(int8_t b = dev->regb - 1; b >= 0; b--)
+ 526:	c0e1c783          	lbu	a5,-1010(gp) # 2000000a <dev+0xa>
+ 52a:	17fd                	addi	a5,a5,-1
+ 52c:	01879493          	slli	s1,a5,0x18
+ 530:	84e1                	srai	s1,s1,0x18
+ 532:	00349613          	slli	a2,s1,0x3
+ 536:	0804d763          	bgez	s1,5c4 <i2c_write_reg.constprop.0+0xf0>
+ 53a:	4481                	li	s1,0
+	{
+		uint8_t cbyte = 0;
+		while(cbyte < len)
+		{
+			// Write the byte and wait for it to finish transmitting
+			I2C_TIMEOUT_WAIT_FOR(!(I2C1->STAR1 & I2C_STAR1_TXE), i2c_ret);
+ 53c:	400056b7          	lui	a3,0x40005
+ 540:	8622                	mv	a2,s0
+ 542:	40068693          	addi	a3,a3,1024 # 40005400 <_eusrstack+0x20004c00>
+ 546:	0146d703          	lhu	a4,20(a3)
+ 54a:	08077713          	andi	a4,a4,128
+ 54e:	cf4d                	beqz	a4,608 <i2c_write_reg.constprop.0+0x134>
+ 550:	4501                	li	a0,0
+			//while(!(I2C1->STAR1 & I2C_STAR1_TXE));
+			I2C1->DATAR = buf[cbyte];
+ 552:	4782                	lw	a5,0(sp)
+ 554:	00978733          	add	a4,a5,s1
+ 558:	00074683          	lbu	a3,0(a4)
+ 55c:	40005737          	lui	a4,0x40005
+ 560:	40d71823          	sh	a3,1040(a4) # 40005410 <_eusrstack+0x20004c10>
+			++cbyte;
+
+			// Make sure no errors occured for this byte
+			if(i2c_ret != I2C_OK || (i2c_ret = i2c_error()) != I2C_OK) break;
+ 564:	e909                	bnez	a0,576 <i2c_write_reg.constprop.0+0xa2>
+ 566:	337d                	jal	314 <i2c_error>
+ 568:	e519                	bnez	a0,576 <i2c_write_reg.constprop.0+0xa2>
+ 56a:	00148693          	addi	a3,s1,1
+		while(cbyte < len)
+ 56e:	4709                	li	a4,2
+ 570:	4485                	li	s1,1
+ 572:	fce695e3          	bne	a3,a4,53c <i2c_write_reg.constprop.0+0x68>
+	uint32_t status = (uint32_t)I2C1->STAR1 | (uint32_t)(I2C1->STAR2 << 16);
+ 576:	400056b7          	lui	a3,0x40005
+	return (status & status_mask) == status_mask; 
+ 57a:	00070737          	lui	a4,0x70
+	uint32_t status = (uint32_t)I2C1->STAR1 | (uint32_t)(I2C1->STAR2 << 16);
+ 57e:	40068693          	addi	a3,a3,1024 # 40005400 <_eusrstack+0x20004c00>
+	return (status & status_mask) == status_mask; 
+ 582:	08470713          	addi	a4,a4,132 # 70084 <lib_i2c.c.bc9a9e73+0x6d072>
+	uint32_t status = (uint32_t)I2C1->STAR1 | (uint32_t)(I2C1->STAR2 << 16);
+ 586:	0146d603          	lhu	a2,20(a3)
+ 58a:	0186d783          	lhu	a5,24(a3)
+ 58e:	07c2                	slli	a5,a5,0x10
+ 590:	8fd1                	or	a5,a5,a2
+	return (status & status_mask) == status_mask; 
+ 592:	8ff9                	and	a5,a5,a4
+		}
+	}
+
+	// Wait for the bus to finish transmitting
+	I2C_TIMEOUT_WAIT_FOR(!i2c_status(I2C_EVENT_MASTER_BYTE_TRANSMITTED), i2c_ret);
+ 594:	08e79363          	bne	a5,a4,61a <i2c_write_reg.constprop.0+0x146>
+/// @param None
+/// @return None
+__attribute__((always_inline))
+static inline void i2c_stop()
+{
+	I2C1->CTLR1 |= I2C_CTLR1_STOP;
+ 598:	400057b7          	lui	a5,0x40005
+ 59c:	4007d703          	lhu	a4,1024(a5) # 40005400 <_eusrstack+0x20004c00>
+	// Signal a STOP
+	i2c_stop();
+
+	return i2c_ret;
+}
+ 5a0:	40c2                	lw	ra,16(sp)
+ 5a2:	4432                	lw	s0,12(sp)
+ 5a4:	20076713          	ori	a4,a4,512
+ 5a8:	40e79023          	sh	a4,1024(a5)
+ 5ac:	44a2                	lw	s1,8(sp)
+ 5ae:	0151                	addi	sp,sp,20
+ 5b0:	8082                	ret
+	I2C_TIMEOUT_WAIT_FOR((I2C1->STAR2 & I2C_STAR2_BUSY), i2c_ret);
+ 5b2:	fff68713          	addi	a4,a3,-1
+ 5b6:	e689                	bnez	a3,5c0 <i2c_write_reg.constprop.0+0xec>
+	i2c_err_t i2c_err = i2c_error();
+ 5b8:	3bb1                	jal	314 <i2c_error>
+	if(i2c_err == I2C_OK) i2c_err = I2C_ERR_BUSY;
+ 5ba:	fd55                	bnez	a0,576 <i2c_write_reg.constprop.0+0xa2>
+ 5bc:	4515                	li	a0,5
+ 5be:	bf65                	j	576 <i2c_write_reg.constprop.0+0xa2>
+	I2C_TIMEOUT_WAIT_FOR((I2C1->STAR2 & I2C_STAR2_BUSY), i2c_ret);
+ 5c0:	86ba                	mv	a3,a4
+ 5c2:	b72d                	j	4ec <i2c_write_reg.constprop.0+0x18>
+			uint8_t reg_byte = (reg >> (8 * b)) & 0xFF;
+ 5c4:	02100713          	li	a4,33
+ 5c8:	00c75733          	srl	a4,a4,a2
+			I2C1->DATAR = reg_byte;
+ 5cc:	400056b7          	lui	a3,0x40005
+ 5d0:	0742                	slli	a4,a4,0x10
+ 5d2:	8341                	srli	a4,a4,0x10
+ 5d4:	40068693          	addi	a3,a3,1024 # 40005400 <_eusrstack+0x20004c00>
+			I2C_TIMEOUT_WAIT_FOR(!(I2C1->STAR1 & I2C_STAR1_TXE), i2c_ret);
+ 5d8:	85a2                	mv	a1,s0
+			I2C1->DATAR = reg_byte;
+ 5da:	00e69823          	sh	a4,16(a3)
+			I2C_TIMEOUT_WAIT_FOR(!(I2C1->STAR1 & I2C_STAR1_TXE), i2c_ret);
+ 5de:	0146d703          	lhu	a4,20(a3)
+ 5e2:	08077713          	andi	a4,a4,128
+ 5e6:	cf01                	beqz	a4,5fe <i2c_write_reg.constprop.0+0x12a>
+ 5e8:	c232                	sw	a2,4(sp)
+			if(i2c_ret != I2C_OK || (i2c_ret = i2c_error()) != I2C_OK) break;
+ 5ea:	332d                	jal	314 <i2c_error>
+ 5ec:	4612                	lw	a2,4(sp)
+ 5ee:	1661                	addi	a2,a2,-8
+ 5f0:	f159                	bnez	a0,576 <i2c_write_reg.constprop.0+0xa2>
+ 5f2:	fff48793          	addi	a5,s1,-1
+		for(int8_t b = dev->regb - 1; b >= 0; b--)
+ 5f6:	01879493          	slli	s1,a5,0x18
+ 5fa:	84e1                	srai	s1,s1,0x18
+ 5fc:	bf2d                	j	536 <i2c_write_reg.constprop.0+0x62>
+			I2C_TIMEOUT_WAIT_FOR(!(I2C1->STAR1 & I2C_STAR1_TXE), i2c_ret);
+ 5fe:	fff58713          	addi	a4,a1,-1
+ 602:	d9dd                	beqz	a1,5b8 <i2c_write_reg.constprop.0+0xe4>
+ 604:	85ba                	mv	a1,a4
+ 606:	bfe1                	j	5de <i2c_write_reg.constprop.0+0x10a>
+			I2C_TIMEOUT_WAIT_FOR(!(I2C1->STAR1 & I2C_STAR1_TXE), i2c_ret);
+ 608:	fff60713          	addi	a4,a2,-1
+ 60c:	e609                	bnez	a2,616 <i2c_write_reg.constprop.0+0x142>
+	i2c_err_t i2c_err = i2c_error();
+ 60e:	3319                	jal	314 <i2c_error>
+	if(i2c_err == I2C_OK) i2c_err = I2C_ERR_BUSY;
+ 610:	f129                	bnez	a0,552 <i2c_write_reg.constprop.0+0x7e>
+ 612:	4515                	li	a0,5
+ 614:	bf3d                	j	552 <i2c_write_reg.constprop.0+0x7e>
+ 616:	863a                	mv	a2,a4
+ 618:	b73d                	j	546 <i2c_write_reg.constprop.0+0x72>
+	I2C_TIMEOUT_WAIT_FOR(!i2c_status(I2C_EVENT_MASTER_BYTE_TRANSMITTED), i2c_ret);
+ 61a:	fff40793          	addi	a5,s0,-1
+ 61e:	e409                	bnez	s0,628 <i2c_write_reg.constprop.0+0x154>
+	i2c_err_t i2c_err = i2c_error();
+ 620:	39d5                	jal	314 <i2c_error>
+	if(i2c_err == I2C_OK) i2c_err = I2C_ERR_BUSY;
+ 622:	f93d                	bnez	a0,598 <i2c_write_reg.constprop.0+0xc4>
+ 624:	4515                	li	a0,5
+ 626:	bf8d                	j	598 <i2c_write_reg.constprop.0+0xc4>
+ 628:	843e                	mv	s0,a5
+ 62a:	bfb1                	j	586 <i2c_write_reg.constprop.0+0xb2>
+
+0000062c <internal_handle_input.constprop.0>:
+	uint32_t dmd0 = *dmdata0;
+ 62c:	e00007b7          	lui	a5,0xe0000
+ 630:	0f47a783          	lw	a5,244(a5) # e00000f4 <_eusrstack+0xbffff8f4>
+}
+ 634:	8082                	ret
+
+00000636 <_write.constprop.0>:
+	if( ( *DMDATA0 & 0xc0 ) == 0xc0 ) return 0;
+ 636:	e00007b7          	lui	a5,0xe0000
+ 63a:	0f478793          	addi	a5,a5,244 # e00000f4 <_eusrstack+0xbffff8f4>
+ 63e:	4398                	lw	a4,0(a5)
+WEAK int _write(int fd, const char *buf, int size)
+ 640:	1121                	addi	sp,sp,-24
+ 642:	ca06                	sw	ra,20(sp)
+ 644:	c822                	sw	s0,16(sp)
+ 646:	c626                	sw	s1,12(sp)
+	if( ( *DMDATA0 & 0xc0 ) == 0xc0 ) return 0;
+ 648:	0c077713          	andi	a4,a4,192
+ 64c:	0c000693          	li	a3,192
+ 650:	00d70b63          	beq	a4,a3,666 <_write.constprop.0+0x30>
+	char buffer[4] = { 0 };
+ 654:	c402                	sw	zero,8(sp)
+ 656:	842e                	mv	s0,a1
+	if( size == 0 )
+ 658:	eddd                	bnez	a1,716 <_write.constprop.0+0xe0>
+		lastdmd = (*DMDATA0);
+ 65a:	439c                	lw	a5,0(a5)
+		if( lastdmd && !(lastdmd&0x80) ) internal_handle_input( (uint32_t*)DMDATA0 );
+ 65c:	c789                	beqz	a5,666 <_write.constprop.0+0x30>
+ 65e:	0807f793          	andi	a5,a5,128
+ 662:	e391                	bnez	a5,666 <_write.constprop.0+0x30>
+ 664:	37e1                	jal	62c <internal_handle_input.constprop.0>
+	if( ( *DMDATA0 & 0xc0 ) == 0xc0 ) return 0;
+ 666:	4401                	li	s0,0
+}
+ 668:	40d2                	lw	ra,20(sp)
+ 66a:	8522                	mv	a0,s0
+ 66c:	4442                	lw	s0,16(sp)
+ 66e:	44b2                	lw	s1,12(sp)
+ 670:	0161                	addi	sp,sp,24
+ 672:	8082                	ret
+		int tosend = size - place;
+ 674:	409407b3          	sub	a5,s0,s1
+		if( tosend > 7 ) tosend = 7;
+ 678:	471d                	li	a4,7
+ 67a:	00f75363          	bge	a4,a5,680 <_write.constprop.0+0x4a>
+ 67e:	87ba                	mv	a5,a4
+ 680:	001006b7          	lui	a3,0x100
+		while( ( lastdmd = (*DMDATA0) ) & 0x80 )
+ 684:	e0000737          	lui	a4,0xe0000
+		if( tosend > 7 ) tosend = 7;
+ 688:	0685                	addi	a3,a3,1 # 100001 <lib_i2c.c.bc9a9e73+0xfcfef>
+		while( ( lastdmd = (*DMDATA0) ) & 0x80 )
+ 68a:	0f470713          	addi	a4,a4,244 # e00000f4 <_eusrstack+0xbffff8f4>
+ 68e:	4310                	lw	a2,0(a4)
+ 690:	08067593          	andi	a1,a2,128
+ 694:	e1a5                	bnez	a1,6f4 <_write.constprop.0+0xbe>
+		if( lastdmd ) internal_handle_input( (uint32_t*)DMDATA0 );
+ 696:	c611                	beqz	a2,6a2 <_write.constprop.0+0x6c>
+ 698:	c22a                	sw	a0,4(sp)
+ 69a:	c03e                	sw	a5,0(sp)
+ 69c:	3f41                	jal	62c <internal_handle_input.constprop.0>
+ 69e:	4512                	lw	a0,4(sp)
+ 6a0:	4782                	lw	a5,0(sp)
+ 6a2:	0034                	addi	a3,sp,8
+		if( tosend > 7 ) tosend = 7;
+ 6a4:	470d                	li	a4,3
+ 6a6:	85b6                	mv	a1,a3
+		while( t < tosend )
+ 6a8:	04f74d63          	blt	a4,a5,702 <_write.constprop.0+0xcc>
+		*DMDATA1 = *(uint32_t*)&(buffer[0]);
+ 6ac:	46a2                	lw	a3,8(sp)
+ 6ae:	e0000737          	lui	a4,0xe0000
+		while( t < tosend && t < 3 )
+ 6b2:	460d                	li	a2,3
+		*DMDATA1 = *(uint32_t*)&(buffer[0]);
+ 6b4:	0ed72c23          	sw	a3,248(a4) # e00000f8 <_eusrstack+0xbffff8f8>
+ 6b8:	009506b3          	add	a3,a0,s1
+		t = 0;
+ 6bc:	4701                	li	a4,0
+			buffer[t+1] = buf[t+place];
+ 6be:	0006c283          	lbu	t0,0(a3)
+ 6c2:	0705                	addi	a4,a4,1
+ 6c4:	00e58333          	add	t1,a1,a4
+ 6c8:	00530023          	sb	t0,0(t1)
+		while( t < tosend && t < 3 )
+ 6cc:	00e78563          	beq	a5,a4,6d6 <_write.constprop.0+0xa0>
+ 6d0:	0685                	addi	a3,a3,1
+ 6d2:	fec716e3          	bne	a4,a2,6be <_write.constprop.0+0x88>
+		buffer[0] = 0x80 | (tosend + 4);
+ 6d6:	00478713          	addi	a4,a5,4
+ 6da:	f8076713          	ori	a4,a4,-128
+ 6de:	00e10423          	sb	a4,8(sp)
+		*DMDATA0 = *(uint32_t*)&(buffer[0]);
+ 6e2:	46a2                	lw	a3,8(sp)
+ 6e4:	e0000737          	lui	a4,0xe0000
+		place += tosend;
+ 6e8:	94be                	add	s1,s1,a5
+		*DMDATA0 = *(uint32_t*)&(buffer[0]);
+ 6ea:	0ed72a23          	sw	a3,244(a4) # e00000f4 <_eusrstack+0xbffff8f4>
+	while( place < size )
+ 6ee:	f884c3e3          	blt	s1,s0,674 <_write.constprop.0+0x3e>
+ 6f2:	bf9d                	j	668 <_write.constprop.0+0x32>
+			if( timeout-- == 0 )
+ 6f4:	16fd                	addi	a3,a3,-1
+ 6f6:	fec1                	bnez	a3,68e <_write.constprop.0+0x58>
+				*DMDATA0 |= 0xc0;
+ 6f8:	431c                	lw	a5,0(a4)
+ 6fa:	0c07e793          	ori	a5,a5,192
+ 6fe:	c31c                	sw	a5,0(a4)
+				return 0;
+ 700:	b79d                	j	666 <_write.constprop.0+0x30>
+			buffer[t-3] = buf[t+place];
+ 702:	00e48633          	add	a2,s1,a4
+ 706:	962a                	add	a2,a2,a0
+ 708:	00064603          	lbu	a2,0(a2)
+			t++;
+ 70c:	0705                	addi	a4,a4,1
+ 70e:	0685                	addi	a3,a3,1
+			buffer[t-3] = buf[t+place];
+ 710:	fec68fa3          	sb	a2,-1(a3)
+ 714:	bf51                	j	6a8 <_write.constprop.0+0x72>
+ 716:	4481                	li	s1,0
+ 718:	bfd9                	j	6ee <_write.constprop.0+0xb8>
+
+0000071a <__puts_uart>:
+{
+ 71a:	1161                	addi	sp,sp,-8
+ 71c:	c022                	sw	s0,0(sp)
+ 71e:	c206                	sw	ra,4(sp)
+ 720:	842e                	mv	s0,a1
+	_write( 0, s, len );
+ 722:	3f11                	jal	636 <_write.constprop.0>
+}
+ 724:	4092                	lw	ra,4(sp)
+ 726:	8522                	mv	a0,s0
+ 728:	4402                	lw	s0,0(sp)
+ 72a:	0121                	addi	sp,sp,8
+ 72c:	8082                	ret
+
+0000072e <handle_reset>:
+	asm volatile( "\n\
+ 72e:	20000197          	auipc	gp,0x20000
+ 732:	cce18193          	addi	gp,gp,-818 # 200003fc <__global_pointer$>
+ 736:	40418113          	addi	sp,gp,1028 # 20000800 <_eusrstack>
+ 73a:	6509                	lui	a0,0x2
+ 73c:	88050513          	addi	a0,a0,-1920 # 1880 <ch32fun.c.74e13416+0xf8>
+ 740:	30051073          	csrw	mstatus,a0
+ 744:	468d                	li	a3,3
+ 746:	00000517          	auipc	a0,0x0
+ 74a:	8ba50513          	addi	a0,a0,-1862 # 0 <InterruptVector>
+ 74e:	8d55                	or	a0,a0,a3
+ 750:	30551073          	csrw	mtvec,a0
+asm volatile(
+ 754:	c1418513          	addi	a0,gp,-1004 # 20000010 <_i2c_timeout>
+ 758:	c1818593          	addi	a1,gp,-1000 # 20000014 <_ebss>
+ 75c:	4601                	li	a2,0
+ 75e:	00b55663          	bge	a0,a1,76a <handle_reset+0x3c>
+ 762:	c110                	sw	a2,0(a0)
+ 764:	0511                	addi	a0,a0,4
+ 766:	feb54ee3          	blt	a0,a1,762 <handle_reset+0x34>
+ 76a:	00000517          	auipc	a0,0x0
+ 76e:	6fe50513          	addi	a0,a0,1790 # e68 <_data_lma>
+ 772:	c0418593          	addi	a1,gp,-1020 # 20000000 <dev>
+ 776:	c1418613          	addi	a2,gp,-1004 # 20000010 <_i2c_timeout>
+ 77a:	00c58863          	beq	a1,a2,78a <handle_reset+0x5c>
+ 77e:	4114                	lw	a3,0(a0)
+ 780:	c194                	sw	a3,0(a1)
+ 782:	0511                	addi	a0,a0,4
+ 784:	0591                	addi	a1,a1,4
+ 786:	fec59ae3          	bne	a1,a2,77a <handle_reset+0x4c>
+	SysTick->CTLR = 5;
+ 78a:	e000f7b7          	lui	a5,0xe000f
+ 78e:	4715                	li	a4,5
+ 790:	c398                	sw	a4,0(a5)
+asm volatile(
+ 792:	6785                	lui	a5,0x1
+ 794:	a6c78793          	addi	a5,a5,-1428 # a6c <main>
+ 798:	34179073          	csrw	mepc,a5
+ 79c:	30200073          	mret
+
+000007a0 <ADC1_2_IRQHandler>:
+
+// Return the Machine Exception Program Register (MEPC)
+static inline uint32_t __get_MEPC(void)
+{
+	uint32_t result;
+	__ASM volatile( ADD_ARCH_ZICSR "csrr %0," "mepc" : "=r"(result));
+ 7a0:	34102573          	csrr	a0,mepc
+	PrintHex( __get_MEPC() ); // "addr2line -e debugprintfdemo.elf 0x000007e6" ---> debugprintfdemo.c:45
+ 7a4:	3491                	jal	1e8 <PrintHex>
+	__ASM volatile( ADD_ARCH_ZICSR "csrr %0, mstatus": "=r"(result) );
+ 7a6:	30002573          	csrr	a0,mstatus
+	PrintHex( __get_MSTATUS() );
+ 7aa:	3c3d                	jal	1e8 <PrintHex>
+
+// Return the Machine Trap Value Register (MTVAL)
+static inline uint32_t __get_MTVAL(void)
+{
+	uint32_t result;
+	__ASM volatile( ADD_ARCH_ZICSR "csrr %0," "mtval" : "=r" (result) );
+ 7ac:	34302573          	csrr	a0,mtval
+	PrintHex( __get_MTVAL() );
+ 7b0:	3c25                	jal	1e8 <PrintHex>
+	__ASM volatile( ADD_ARCH_ZICSR "csrr %0," "mcause": "=r"(result));
+ 7b2:	34202573          	csrr	a0,mcause
+	PrintHex( __get_MCAUSE() );
+ 7b6:	3c0d                	jal	1e8 <PrintHex>
+	while( (*DMDATA0) & 0x80 );
+ 7b8:	e00007b7          	lui	a5,0xe0000
+ 7bc:	0f478793          	addi	a5,a5,244 # e00000f4 <_eusrstack+0xbffff8f4>
+ 7c0:	4398                	lw	a4,0(a5)
+ 7c2:	08077713          	andi	a4,a4,128
+ 7c6:	ff6d                	bnez	a4,7c0 <ADC1_2_IRQHandler+0x20>
+	*DMDATA0 = 0x0a85;
+ 7c8:	6705                	lui	a4,0x1
+ 7ca:	a8570713          	addi	a4,a4,-1403 # a85 <main+0x19>
+ 7ce:	c398                	sw	a4,0(a5)
+	while( (*DMDATA0) & 0x80 );
+ 7d0:	e00007b7          	lui	a5,0xe0000
+ 7d4:	0f478793          	addi	a5,a5,244 # e00000f4 <_eusrstack+0xbffff8f4>
+ 7d8:	4398                	lw	a4,0(a5)
+ 7da:	08077713          	andi	a4,a4,128
+ 7de:	ff6d                	bnez	a4,7d8 <ADC1_2_IRQHandler+0x38>
+	*DMDATA0 = 0xaaaaaa83;
+ 7e0:	aaaab737          	lui	a4,0xaaaab
+ 7e4:	a8370713          	addi	a4,a4,-1405 # aaaaaa83 <_eusrstack+0x8aaaa283>
+ 7e8:	c398                	sw	a4,0(a5)
+	asm volatile( "1: j 1b" );
+ 7ea:	a001                	j	7ea <ADC1_2_IRQHandler+0x4a>
+
+000007ec <NMI_Handler>:
+	RCC->INTR |= RCC_CSSC;	// clear the clock security int flag
+ 7ec:	40021737          	lui	a4,0x40021
+ 7f0:	471c                	lw	a5,8(a4)
+ 7f2:	008006b7          	lui	a3,0x800
+ 7f6:	8fd5                	or	a5,a5,a3
+ 7f8:	c71c                	sw	a5,8(a4)
+
+000007fa <strlen>:
+	for (; *s; s++);
+ 7fa:	87aa                	mv	a5,a0
+ 7fc:	0007c703          	lbu	a4,0(a5)
+ 800:	e701                	bnez	a4,808 <strlen+0xe>
+}
+ 802:	40a78533          	sub	a0,a5,a0
+ 806:	8082                	ret
+	for (; *s; s++);
+ 808:	0785                	addi	a5,a5,1
+ 80a:	bfcd                	j	7fc <strlen+0x2>
+
+0000080c <mini_vpprintf>:
+{
+ 80c:	fa410113          	addi	sp,sp,-92
+ 810:	caa2                	sw	s0,84(sp)
+ 812:	c8a6                	sw	s1,80(sp)
+ 814:	cc86                	sw	ra,88(sp)
+ 816:	c02a                	sw	a0,0(sp)
+ 818:	c22e                	sw	a1,4(sp)
+ 81a:	8432                	mv	s0,a2
+ 81c:	84b6                	mv	s1,a3
+	if(puts == (void*)0) {
+ 81e:	e509                	bnez	a0,828 <mini_vpprintf+0x1c>
+		puts = _puts; buf = (void*)0;
+ 820:	1a800793          	li	a5,424
+ 824:	c202                	sw	zero,4(sp)
+ 826:	c03e                	sw	a5,0(sp)
+	int n = 0;
+ 828:	ca02                	sw	zero,20(sp)
+	while ((ch=*(fmt++))) {
+ 82a:	00044783          	lbu	a5,0(s0)
+ 82e:	00140713          	addi	a4,s0,1
+ 832:	00f10fa3          	sb	a5,31(sp)
+ 836:	eb81                	bnez	a5,846 <mini_vpprintf+0x3a>
+}
+ 838:	40e6                	lw	ra,88(sp)
+ 83a:	4456                	lw	s0,84(sp)
+ 83c:	4552                	lw	a0,20(sp)
+ 83e:	44c6                	lw	s1,80(sp)
+ 840:	05c10113          	addi	sp,sp,92
+ 844:	8082                	ret
+ 846:	c63a                	sw	a4,12(sp)
+		if (ch!='%') {
+ 848:	02500693          	li	a3,37
+ 84c:	02d78063          	beq	a5,a3,86c <mini_vpprintf+0x60>
+			len = puts(&ch, len, buf);
+ 850:	4612                	lw	a2,4(sp)
+ 852:	4782                	lw	a5,0(sp)
+ 854:	4585                	li	a1,1
+ 856:	01f10513          	addi	a0,sp,31
+ 85a:	9782                	jalr	a5
+	while ((ch=*(fmt++))) {
+ 85c:	4732                	lw	a4,12(sp)
+ 85e:	c426                	sw	s1,8(sp)
+ 860:	843a                	mv	s0,a4
+		n = n + len;
+ 862:	47d2                	lw	a5,20(sp)
+ 864:	44a2                	lw	s1,8(sp)
+ 866:	97aa                	add	a5,a5,a0
+ 868:	ca3e                	sw	a5,20(sp)
+ 86a:	b7c1                	j	82a <mini_vpprintf+0x1e>
+			ch=*(fmt++);
+ 86c:	00144783          	lbu	a5,1(s0)
+			if (ch == '0') pad_char = '0';
+ 870:	03000693          	li	a3,48
+			ch=*(fmt++);
+ 874:	00240713          	addi	a4,s0,2
+ 878:	00f10fa3          	sb	a5,31(sp)
+			if (ch == '0') pad_char = '0';
+ 87c:	c63e                	sw	a5,12(sp)
+ 87e:	08d79363          	bne	a5,a3,904 <mini_vpprintf+0xf8>
+				ch=*(fmt++);
+ 882:	843a                	mv	s0,a4
+ 884:	4681                	li	a3,0
+ 886:	4701                	li	a4,0
+			while (ch >= '0' && ch <= '9') {
+ 888:	45a5                	li	a1,9
+ 88a:	a819                	j	8a0 <mini_vpprintf+0x94>
+				pad_to = pad_to * 10 + (ch - '0');
+ 88c:	00271793          	slli	a5,a4,0x2
+ 890:	97ba                	add	a5,a5,a4
+ 892:	0786                	slli	a5,a5,0x1
+				ch=*(fmt++);
+ 894:	0405                	addi	s0,s0,1
+				pad_to = pad_to * 10 + (ch - '0');
+ 896:	00f60733          	add	a4,a2,a5
+				ch=*(fmt++);
+ 89a:	fff44783          	lbu	a5,-1(s0)
+ 89e:	4685                	li	a3,1
+			while (ch >= '0' && ch <= '9') {
+ 8a0:	fd078613          	addi	a2,a5,-48
+ 8a4:	0ff67513          	zext.b	a0,a2
+ 8a8:	fea5f2e3          	bgeu	a1,a0,88c <mini_vpprintf+0x80>
+ 8ac:	c299                	beqz	a3,8b2 <mini_vpprintf+0xa6>
+ 8ae:	00f10fa3          	sb	a5,31(sp)
+			if(pad_to > (signed int) sizeof(bf)) {
+ 8b2:	c83a                	sw	a4,16(sp)
+ 8b4:	46e1                	li	a3,24
+ 8b6:	00e6d363          	bge	a3,a4,8bc <mini_vpprintf+0xb0>
+ 8ba:	c836                	sw	a3,16(sp)
+			if (ch == 'l') {
+ 8bc:	06c00613          	li	a2,108
+			char l = 0;
+ 8c0:	4681                	li	a3,0
+			if (ch == 'l') {
+ 8c2:	00c79863          	bne	a5,a2,8d2 <mini_vpprintf+0xc6>
+				ch=*(fmt++);
+ 8c6:	00044783          	lbu	a5,0(s0)
+				l = 1;
+ 8ca:	4685                	li	a3,1
+				ch=*(fmt++);
+ 8cc:	0405                	addi	s0,s0,1
+ 8ce:	00f10fa3          	sb	a5,31(sp)
+			switch (ch) {
+ 8d2:	01f14603          	lbu	a2,31(sp)
+ 8d6:	06400793          	li	a5,100
+ 8da:	06f60563          	beq	a2,a5,944 <mini_vpprintf+0x138>
+ 8de:	02c7e763          	bltu	a5,a2,90c <mini_vpprintf+0x100>
+ 8e2:	05800793          	li	a5,88
+ 8e6:	0af60163          	beq	a2,a5,988 <mini_vpprintf+0x17c>
+ 8ea:	06300793          	li	a5,99
+ 8ee:	0af60e63          	beq	a2,a5,9aa <mini_vpprintf+0x19e>
+ 8f2:	d239                	beqz	a2,838 <mini_vpprintf+0x2c>
+					len = puts(&ch, len, buf);
+ 8f4:	4612                	lw	a2,4(sp)
+ 8f6:	4782                	lw	a5,0(sp)
+ 8f8:	4585                	li	a1,1
+ 8fa:	01f10513          	addi	a0,sp,31
+ 8fe:	9782                	jalr	a5
+					break;
+ 900:	c426                	sw	s1,8(sp)
+ 902:	b785                	j	862 <mini_vpprintf+0x56>
+			char pad_char = ' ';
+ 904:	02000693          	li	a3,32
+ 908:	c636                	sw	a3,12(sp)
+ 90a:	bfa5                	j	882 <mini_vpprintf+0x76>
+			switch (ch) {
+ 90c:	07500793          	li	a5,117
+ 910:	02f60a63          	beq	a2,a5,944 <mini_vpprintf+0x138>
+ 914:	07800793          	li	a5,120
+ 918:	06f60863          	beq	a2,a5,988 <mini_vpprintf+0x17c>
+ 91c:	07300793          	li	a5,115
+ 920:	fcf61ae3          	bne	a2,a5,8f4 <mini_vpprintf+0xe8>
+					ptr = va_arg(va, char*);
+ 924:	00448793          	addi	a5,s1,4
+ 928:	4084                	lw	s1,0(s1)
+ 92a:	cc3a                	sw	a4,24(sp)
+ 92c:	c43e                	sw	a5,8(sp)
+					len = mini_strlen(ptr);
+ 92e:	8526                	mv	a0,s1
+ 930:	35e9                	jal	7fa <strlen>
+					if (pad_to > 0) {
+ 932:	4762                	lw	a4,24(sp)
+					len = mini_strlen(ptr);
+ 934:	85aa                	mv	a1,a0
+					if (pad_to > 0) {
+ 936:	08e05763          	blez	a4,9c4 <mini_vpprintf+0x1b8>
+						len = mini_pad(ptr, len, pad_char, pad_to, bf);
+ 93a:	46c2                	lw	a3,16(sp)
+ 93c:	4632                	lw	a2,12(sp)
+ 93e:	1838                	addi	a4,sp,56
+ 940:	8526                	mv	a0,s1
+ 942:	a01d                	j	968 <mini_vpprintf+0x15c>
+						len = mini_itoa(va_arg(va, unsigned long), 10, 0, (ch=='u'), bf2);
+ 944:	00448793          	addi	a5,s1,4
+ 948:	c43e                	sw	a5,8(sp)
+					if(l) {
+ 94a:	c69d                	beqz	a3,978 <mini_vpprintf+0x16c>
+						len = mini_itoa(va_arg(va, unsigned long), 10, 0, (ch=='u'), bf2);
+ 94c:	f8b60613          	addi	a2,a2,-117
+ 950:	1018                	addi	a4,sp,32
+ 952:	00163693          	seqz	a3,a2
+ 956:	4088                	lw	a0,0(s1)
+ 958:	4601                	li	a2,0
+ 95a:	45a9                	li	a1,10
+ 95c:	38e5                	jal	254 <mini_itoa.part.0>
+					len = mini_pad(bf2, len, pad_char, pad_to, bf);
+ 95e:	46c2                	lw	a3,16(sp)
+ 960:	4632                	lw	a2,12(sp)
+ 962:	1838                	addi	a4,sp,56
+ 964:	85aa                	mv	a1,a0
+					len = mini_pad(bf2, len, pad_char, pad_to, bf);
+ 966:	1008                	addi	a0,sp,32
+ 968:	fb6ff0ef          	jal	11e <mini_pad>
+					len = puts(bf, len, buf);
+ 96c:	4612                	lw	a2,4(sp)
+					len = mini_pad(bf2, len, pad_char, pad_to, bf);
+ 96e:	85aa                	mv	a1,a0
+					len = puts(bf, len, buf);
+ 970:	1828                	addi	a0,sp,56
+ 972:	4782                	lw	a5,0(sp)
+ 974:	9782                	jalr	a5
+					break;
+ 976:	b5f5                	j	862 <mini_vpprintf+0x56>
+						if(ch == 'u') {
+ 978:	07500793          	li	a5,117
+ 97c:	1018                	addi	a4,sp,32
+ 97e:	4685                	li	a3,1
+ 980:	fcf60be3          	beq	a2,a5,956 <mini_vpprintf+0x14a>
+	if (radix > 16)
+ 984:	4681                	li	a3,0
+ 986:	bfc1                	j	956 <mini_vpprintf+0x14a>
+					if(l) {
+ 988:	4088                	lw	a0,0(s1)
+						len = mini_itoa(va_arg(va, unsigned long), 16, (ch=='X'), 1, bf2);
+ 98a:	fa860613          	addi	a2,a2,-88
+						len = mini_itoa(va_arg(va, unsigned long), 10, 0, (ch=='u'), bf2);
+ 98e:	00448793          	addi	a5,s1,4
+ 992:	1018                	addi	a4,sp,32
+ 994:	4685                	li	a3,1
+ 996:	00163613          	seqz	a2,a2
+ 99a:	45c1                	li	a1,16
+ 99c:	c43e                	sw	a5,8(sp)
+	if (radix > 16)
+ 99e:	385d                	jal	254 <mini_itoa.part.0>
+					len = mini_pad(bf2, len, pad_char, pad_to, bf);
+ 9a0:	46c2                	lw	a3,16(sp)
+ 9a2:	4632                	lw	a2,12(sp)
+ 9a4:	85aa                	mv	a1,a0
+ 9a6:	1838                	addi	a4,sp,56
+ 9a8:	bf7d                	j	966 <mini_vpprintf+0x15a>
+					ch = (char)(va_arg(va, int));
+ 9aa:	00448793          	addi	a5,s1,4
+ 9ae:	c43e                	sw	a5,8(sp)
+ 9b0:	409c                	lw	a5,0(s1)
+					len = mini_pad(&ch, 1, pad_char, pad_to, bf);
+ 9b2:	46c2                	lw	a3,16(sp)
+ 9b4:	4632                	lw	a2,12(sp)
+					ch = (char)(va_arg(va, int));
+ 9b6:	00f10fa3          	sb	a5,31(sp)
+					len = mini_pad(&ch, 1, pad_char, pad_to, bf);
+ 9ba:	1838                	addi	a4,sp,56
+ 9bc:	4585                	li	a1,1
+ 9be:	01f10513          	addi	a0,sp,31
+ 9c2:	b75d                	j	968 <mini_vpprintf+0x15c>
+						len = puts(ptr, len, buf);
+ 9c4:	4612                	lw	a2,4(sp)
+ 9c6:	8526                	mv	a0,s1
+ 9c8:	b76d                	j	972 <mini_vpprintf+0x166>
+
+000009ca <printf>:
+{
+ 9ca:	1111                	addi	sp,sp,-28
+ 9cc:	c632                	sw	a2,12(sp)
+	int ret_status = mini_vpprintf(__puts_uart, 0, format, args);
+ 9ce:	862a                	mv	a2,a0
+{
+ 9d0:	c42e                	sw	a1,8(sp)
+ 9d2:	c836                	sw	a3,16(sp)
+	int ret_status = mini_vpprintf(__puts_uart, 0, format, args);
+ 9d4:	4581                	li	a1,0
+	va_start( args, format );
+ 9d6:	0034                	addi	a3,sp,8
+	int ret_status = mini_vpprintf(__puts_uart, 0, format, args);
+ 9d8:	71a00513          	li	a0,1818
+{
+ 9dc:	c206                	sw	ra,4(sp)
+ 9de:	ca3a                	sw	a4,20(sp)
+ 9e0:	cc3e                	sw	a5,24(sp)
+	va_start( args, format );
+ 9e2:	c036                	sw	a3,0(sp)
+	int ret_status = mini_vpprintf(__puts_uart, 0, format, args);
+ 9e4:	3525                	jal	80c <mini_vpprintf>
+}
+ 9e6:	4092                	lw	ra,4(sp)
+ 9e8:	0171                	addi	sp,sp,28
+ 9ea:	8082                	ret
+
+000009ec <puts>:
+{
+ 9ec:	1151                	addi	sp,sp,-12
+ 9ee:	c406                	sw	ra,8(sp)
+ 9f0:	c222                	sw	s0,4(sp)
+ 9f2:	c026                	sw	s1,0(sp)
+ 9f4:	84aa                	mv	s1,a0
+	int sl = strlen( s );
+ 9f6:	3511                	jal	7fa <strlen>
+ 9f8:	842a                	mv	s0,a0
+	_write(0, s, sl );
+ 9fa:	85aa                	mv	a1,a0
+ 9fc:	8526                	mv	a0,s1
+ 9fe:	3925                	jal	636 <_write.constprop.0>
+	_write(0, "\n", 1 );
+ a00:	6505                	lui	a0,0x1
+ a02:	4585                	li	a1,1
+ a04:	df450513          	addi	a0,a0,-524 # df4 <EXTI7_0_IRQHandler+0x86>
+ a08:	313d                	jal	636 <_write.constprop.0>
+}
+ a0a:	40a2                	lw	ra,8(sp)
+ a0c:	00140513          	addi	a0,s0,1
+ a10:	4412                	lw	s0,4(sp)
+ a12:	4482                	lw	s1,0(sp)
+ a14:	0131                	addi	sp,sp,12
+ a16:	8082                	ret
+
+00000a18 <SystemInit>:
+	#endif
+#elif defined(CH32X03x)
+	FLASH->ACTLR = FLASH_ACTLR_LATENCY_2;                   // +2 Cycle Latency (Recommended per TRM)
+#elif defined(CH32V003)
+	#if FUNCONF_SYSTEM_CORE_CLOCK > 25000000
+		FLASH->ACTLR = FLASH_ACTLR_LATENCY_1;               // +1 Cycle Latency
+ a18:	400227b7          	lui	a5,0x40022
+ a1c:	4705                	li	a4,1
+ a1e:	c398                	sw	a4,0(a5)
+#elif defined(FUNCONF_USE_HSI) && FUNCONF_USE_HSI
+	#if defined(CH32V30x) || defined(CH32V20x) || defined(CH32V10x)
+		EXTEN->EXTEN_CTR |= EXTEN_PLL_HSI_PRE;
+	#endif
+	#if defined(FUNCONF_USE_PLL) && FUNCONF_USE_PLL
+		RCC->CFGR0 = BASE_CFGR0;
+ a20:	400217b7          	lui	a5,0x40021
+		RCC->CTLR  = BASE_CTLR | RCC_HSION | RCC_PLLON; 			// Use HSI, enable PLL.
+ a24:	01080737          	lui	a4,0x1080
+		RCC->CFGR0 = BASE_CFGR0;
+ a28:	0007a223          	sw	zero,4(a5) # 40021004 <_eusrstack+0x20020804>
+		RCC->CTLR  = BASE_CTLR | RCC_HSION | RCC_PLLON; 			// Use HSI, enable PLL.
+ a2c:	08170713          	addi	a4,a4,129 # 1080081 <lib_i2c.c.bc9a9e73+0x107d06f>
+ a30:	c398                	sw	a4,0(a5)
+		FLASH->ACTLR = FLASH_ACTLR_LATENCY_1;       		// +1 Cycle Latency
+	#endif
+#endif
+
+#if !defined(CH57x) && !defined(CH58x) && !defined(CH59x)
+	RCC->INTR  = 0x009F0000;                               // Clear PLL, CSSC, HSE, HSI and LSI ready flags.
+ a32:	009f0737          	lui	a4,0x9f0
+ a36:	c798                	sw	a4,8(a5)
+#endif
+
+#if defined(FUNCONF_USE_PLL) && FUNCONF_USE_PLL && !defined(CH57x) && !defined(CH58x) && !defined(CH59x)
+	while((RCC->CTLR & RCC_PLLRDY) == 0);                       	// Wait till PLL is ready
+ a38:	4398                	lw	a4,0(a5)
+ a3a:	00671693          	slli	a3,a4,0x6
+ a3e:	fe06dde3          	bgez	a3,a38 <SystemInit+0x20>
+	uint32_t tmp32 = RCC->CFGR0 & ~(0x03);							// clr the SW
+ a42:	43d8                	lw	a4,4(a5)
+	RCC->CFGR0 = tmp32 | RCC_SW_PLL;                       			// Select PLL as system clock source
+	while ((RCC->CFGR0 & (uint32_t)RCC_SWS) != (uint32_t)0x08); 	// Wait till PLL is used as system clock source
+ a44:	400216b7          	lui	a3,0x40021
+	uint32_t tmp32 = RCC->CFGR0 & ~(0x03);							// clr the SW
+ a48:	9b71                	andi	a4,a4,-4
+	RCC->CFGR0 = tmp32 | RCC_SW_PLL;                       			// Select PLL as system clock source
+ a4a:	00276713          	ori	a4,a4,2
+ a4e:	c3d8                	sw	a4,4(a5)
+	while ((RCC->CFGR0 & (uint32_t)RCC_SWS) != (uint32_t)0x08); 	// Wait till PLL is used as system clock source
+ a50:	4721                	li	a4,8
+ a52:	42dc                	lw	a5,4(a3)
+ a54:	8bb1                	andi	a5,a5,12
+ a56:	fee79ee3          	bne	a5,a4,a52 <SystemInit+0x3a>
+	*DMDATA1 = 0x00;
+ a5a:	e00007b7          	lui	a5,0xe0000
+ a5e:	0e07ac23          	sw	zero,248(a5) # e00000f8 <_eusrstack+0xbffff8f8>
+	*DMDATA0 = 0x80;
+ a62:	08000713          	li	a4,128
+ a66:	0ee7aa23          	sw	a4,244(a5)
+	SetupUART( UART_BRR );
+#endif
+#if defined( FUNCONF_USE_DEBUGPRINTF ) && FUNCONF_USE_DEBUGPRINTF
+	SetupDebugPrintf();
+#endif
+}
+ a6a:	8082                	ret
+
+00000a6c <main>:
+{
+	printf("Address: 0x%02X Responded.\n", addr);
+}
+
+int main()
+{
+ a6c:	1121                	addi	sp,sp,-24
+ a6e:	ca06                	sw	ra,20(sp)
+ a70:	c822                	sw	s0,16(sp)
+ a72:	c626                	sw	s1,12(sp)
+	
+	SystemInit();
+ a74:	3755                	jal	a18 <SystemInit>
+	Delay_Ms( 100 );
+ a76:	00494537          	lui	a0,0x494
+ a7a:	e0050513          	addi	a0,a0,-512 # 493e00 <lib_i2c.c.bc9a9e73+0x490dee>
+ a7e:	fc4ff0ef          	jal	242 <DelaySysTick>
+	printf("Interrupt initialise\n");
+ a82:	6505                	lui	a0,0x1
+ a84:	df850513          	addi	a0,a0,-520 # df8 <EXTI7_0_IRQHandler+0x8a>
+ a88:	3795                	jal	9ec <puts>
+
+	// Enable GPIOC and GPIOD
+	RCC->APB2PCENR |= RCC_APB2Periph_GPIOD | RCC_APB2Periph_GPIOC| RCC_APB2Periph_AFIO;
+ a8a:	40021737          	lui	a4,0x40021
+ a8e:	4f1c                	lw	a5,24(a4)
+ a90:	0317e793          	ori	a5,a5,49
+ a94:	cf1c                	sw	a5,24(a4)
+	if(dev->regb == 0) dev->regb = 1;
+ a96:	c0418793          	addi	a5,gp,-1020 # 20000000 <dev>
+ a9a:	00a7c703          	lbu	a4,10(a5)
+ a9e:	c0418413          	addi	s0,gp,-1020 # 20000000 <dev>
+ aa2:	4785                	li	a5,1
+ aa4:	c701                	beqz	a4,aac <main+0x40>
+	if(dev->regb  > 4) dev->regb = 4;
+ aa6:	4791                	li	a5,4
+ aa8:	00e7f463          	bgeu	a5,a4,ab0 <main+0x44>
+ aac:	00f40523          	sb	a5,10(s0)
+	_i2c_timeout = dev->tout;
+ ab0:	445c                	lw	a5,12(s0)
+	RCC->APB1PRSTR |=  RCC_APB1Periph_I2C1;
+ ab2:	00200637          	lui	a2,0x200
+	_i2c_timeout = dev->tout;
+ ab6:	c0f1aa23          	sw	a5,-1004(gp) # 20000010 <_i2c_timeout>
+	RCC->APB1PRSTR |=  RCC_APB1Periph_I2C1;
+ aba:	400217b7          	lui	a5,0x40021
+ abe:	4b98                	lw	a4,16(a5)
+	RCC->APB1PRSTR &= ~RCC_APB1Periph_I2C1;
+ ac0:	ffe006b7          	lui	a3,0xffe00
+ ac4:	16fd                	addi	a3,a3,-1 # ffdfffff <_eusrstack+0xdfdff7ff>
+	RCC->APB1PRSTR |=  RCC_APB1Periph_I2C1;
+ ac6:	8f51                	or	a4,a4,a2
+ ac8:	cb98                	sw	a4,16(a5)
+	RCC->APB1PRSTR &= ~RCC_APB1Periph_I2C1;
+ aca:	4b98                	lw	a4,16(a5)
+	I2C_PORT->CFGLR |= (GPIO_Speed_10MHz | GPIO_CNF_OUT_OD_AF) << (4 * I2C_PIN_SCL);
+ acc:	6485                	lui	s1,0x1
+	RCC->APB1PRSTR &= ~RCC_APB1Periph_I2C1;
+ ace:	8f75                	and	a4,a4,a3
+ ad0:	cb98                	sw	a4,16(a5)
+	RCC->APB1PCENR |= RCC_APB1Periph_I2C1;
+ ad2:	4fd8                	lw	a4,28(a5)
+	AFIO->PCFR1 &= ~(0x04400002);
+ ad4:	fbc006b7          	lui	a3,0xfbc00
+ ad8:	16f5                	addi	a3,a3,-3 # fbbffffd <_eusrstack+0xdbbff7fd>
+	RCC->APB1PCENR |= RCC_APB1Periph_I2C1;
+ ada:	8f51                	or	a4,a4,a2
+ adc:	cfd8                	sw	a4,28(a5)
+	RCC->APB2PCENR |= I2C_PORT_RCC | RCC_APB2Periph_AFIO;
+ ade:	4f98                	lw	a4,24(a5)
+ ae0:	01176713          	ori	a4,a4,17
+ ae4:	cf98                	sw	a4,24(a5)
+	AFIO->PCFR1 &= ~(0x04400002);
+ ae6:	400107b7          	lui	a5,0x40010
+ aea:	43d8                	lw	a4,4(a5)
+ aec:	8f75                	and	a4,a4,a3
+ aee:	c3d8                	sw	a4,4(a5)
+	AFIO->PCFR1 |= I2C_AFIO_REG;
+ af0:	43d8                	lw	a4,4(a5)
+	I2C_PORT->CFGLR &= ~(0x0F << (4 * I2C_PIN_SCL));
+ af2:	76fd                	lui	a3,0xfffff
+ af4:	0ff68693          	addi	a3,a3,255 # fffff0ff <_eusrstack+0xdfffe8ff>
+	AFIO->PCFR1 |= I2C_AFIO_REG;
+ af8:	c3d8                	sw	a4,4(a5)
+	I2C_PORT->CFGLR &= ~(0x0F << (4 * I2C_PIN_SDA));
+ afa:	400117b7          	lui	a5,0x40011
+ afe:	4398                	lw	a4,0(a5)
+ b00:	f0f77713          	andi	a4,a4,-241
+ b04:	c398                	sw	a4,0(a5)
+	I2C_PORT->CFGLR |= (GPIO_Speed_10MHz | GPIO_CNF_OUT_OD_AF) << (4 * I2C_PIN_SDA);	
+ b06:	4398                	lw	a4,0(a5)
+ b08:	0d076713          	ori	a4,a4,208
+ b0c:	c398                	sw	a4,0(a5)
+	I2C_PORT->CFGLR &= ~(0x0F << (4 * I2C_PIN_SCL));
+ b0e:	4398                	lw	a4,0(a5)
+ b10:	8f75                	and	a4,a4,a3
+ b12:	c398                	sw	a4,0(a5)
+	I2C_PORT->CFGLR |= (GPIO_Speed_10MHz | GPIO_CNF_OUT_OD_AF) << (4 * I2C_PIN_SCL);
+ b14:	4398                	lw	a4,0(a5)
+ b16:	d0048693          	addi	a3,s1,-768 # d00 <main+0x294>
+ b1a:	8f55                	or	a4,a4,a3
+ b1c:	c398                	sw	a4,0(a5)
+	uint16_t i2c_conf = I2C1->CTLR2 & ~I2C_CTLR2_FREQ;
+ b1e:	40005737          	lui	a4,0x40005
+ b22:	40475783          	lhu	a5,1028(a4) # 40005404 <_eusrstack+0x20004c04>
+ b26:	66c1                	lui	a3,0x10
+ b28:	fc068693          	addi	a3,a3,-64 # ffc0 <lib_i2c.c.bc9a9e73+0xcfae>
+ b2c:	8ff5                	and	a5,a5,a3
+	i2c_conf |= (FUNCONF_SYSTEM_CORE_CLOCK / I2C_PRERATE) & I2C_CTLR2_FREQ;
+ b2e:	0307e793          	ori	a5,a5,48
+	I2C1->CTLR2 = i2c_conf;
+ b32:	40f71223          	sh	a5,1028(a4)
+	if(dev->clkr <= 100000)
+ b36:	401c                	lw	a5,0(s0)
+ b38:	6761                	lui	a4,0x18
+ b3a:	6a070713          	addi	a4,a4,1696 # 186a0 <lib_i2c.c.bc9a9e73+0x1568e>
+ b3e:	00179593          	slli	a1,a5,0x1
+ b42:	18f76363          	bltu	a4,a5,cc8 <main+0x25c>
+		i2c_conf = (FUNCONF_SYSTEM_CORE_CLOCK / (2 * dev->clkr)) & I2C_CKCFGR_CCR;
+ b46:	02dc7537          	lui	a0,0x2dc7
+ b4a:	c0050513          	addi	a0,a0,-1024 # 2dc6c00 <lib_i2c.c.bc9a9e73+0x2dc3bee>
+ b4e:	d5aff0ef          	jal	a8 <__hidden___udivsi3>
+ b52:	14fd                	addi	s1,s1,-1
+ b54:	8d65                	and	a0,a0,s1
+		i2c_conf |= I2C_CKCFGR_FS;
+ b56:	0542                	slli	a0,a0,0x10
+	I2C1->CKCFGR = i2c_conf;
+ b58:	400057b7          	lui	a5,0x40005
+		i2c_conf |= I2C_CKCFGR_FS;
+ b5c:	8141                	srli	a0,a0,0x10
+	I2C1->CKCFGR = i2c_conf;
+ b5e:	40a79e23          	sh	a0,1052(a5) # 4000541c <_eusrstack+0x20004c1c>
+	I2C1->CTLR1 |= I2C_CTLR1_PE;
+ b62:	4007d703          	lhu	a4,1024(a5)
+ b66:	00176713          	ori	a4,a4,1
+ b6a:	40e79023          	sh	a4,1024(a5)
+	return i2c_error();
+ b6e:	fa6ff0ef          	jal	314 <i2c_error>
+
+	// Enable I2c
+
+
+	// Initialise the I2C Interface
+	if(i2c_init(&dev) != I2C_OK) printf("Failed to init the I2C Bus\n");
+ b72:	c509                	beqz	a0,b7c <main+0x110>
+ b74:	6505                	lui	a0,0x1
+ b76:	e1050513          	addi	a0,a0,-496 # e10 <EXTI7_0_IRQHandler+0xa2>
+ b7a:	3d8d                	jal	9ec <puts>
+
+	// Initialising I2C causes the pins to transition from LOW to HIGH.
+	// Wait 100ms to allow the I2C Device to timeout and ignore the transition.
+	// Otherwise, an extra 1-bit will be added to the next transmission
+	Delay_Ms(1000);
+ b7c:	02dc7537          	lui	a0,0x2dc7
+ b80:	c0050513          	addi	a0,a0,-1024 # 2dc6c00 <lib_i2c.c.bc9a9e73+0x2dc3bee>
+ b84:	ebeff0ef          	jal	242 <DelaySysTick>
+
+	GPIOD->CFGLR &= ~(0xf<<(4*5)); //clear values
+ b88:	400117b7          	lui	a5,0x40011
+ b8c:	40078793          	addi	a5,a5,1024 # 40011400 <_eusrstack+0x20010c00>
+ b90:	4398                	lw	a4,0(a5)
+ b92:	ff1006b7          	lui	a3,0xff100
+ b96:	16fd                	addi	a3,a3,-1 # ff0fffff <_eusrstack+0xdf0ff7ff>
+ b98:	8f75                	and	a4,a4,a3
+ b9a:	c398                	sw	a4,0(a5)
+	GPIOD->CFGLR |= (GPIO_CNF_IN_PUPD)<<(4*5); //set new ones
+ b9c:	4398                	lw	a4,0(a5)
+ b9e:	008006b7          	lui	a3,0x800
+ ba2:	8f55                	or	a4,a4,a3
+ ba4:	c398                	sw	a4,0(a5)
+	//1 = pull-up, 0 = pull-down
+	GPIOD->OUTDR |= 1<<5;
+ ba6:	47d8                	lw	a4,12(a5)
+ ba8:	02076713          	ori	a4,a4,32
+ bac:	c7d8                	sw	a4,12(a5)
+
+	AFIO->EXTICR = AFIO_EXTICR_EXTI5_PD;
+ bae:	6785                	lui	a5,0x1
+ bb0:	40010737          	lui	a4,0x40010
+ bb4:	c0078793          	addi	a5,a5,-1024 # c00 <main+0x194>
+ bb8:	c71c                	sw	a5,8(a4)
+	EXTI->INTENR = EXTI_INTENR_MR5; // Enable EXT5
+ bba:	40070793          	addi	a5,a4,1024 # 40010400 <_eusrstack+0x2000fc00>
+ bbe:	02000713          	li	a4,32
+ bc2:	c398                	sw	a4,0(a5)
+	EXTI->FTENR = EXTI_FTENR_TR5;  // Falling edge trigger
+ bc4:	c7d8                	sw	a4,12(a5)
+	NVIC->IENR[((uint32_t)(IRQn) >> 5)] = (1 << ((uint32_t)(IRQn) & 0x1F));
+ bc6:	e000e7b7          	lui	a5,0xe000e
+ bca:	00100737          	lui	a4,0x100
+ bce:	10e7a023          	sw	a4,256(a5) # e000e100 <_eusrstack+0xc000d900>
+	I2C_TIMEOUT_WAIT_FOR((I2C1->STAR2 & I2C_STAR2_BUSY), i2c_ret);
+ bd2:	c141a483          	lw	s1,-1004(gp) # 20000010 <_i2c_timeout>
+ bd6:	400057b7          	lui	a5,0x40005
+ bda:	40078793          	addi	a5,a5,1024 # 40005400 <_eusrstack+0x20004c00>
+ bde:	86a6                	mv	a3,s1
+ be0:	0187d703          	lhu	a4,24(a5)
+ be4:	8b09                	andi	a4,a4,2
+ be6:	0e071d63          	bnez	a4,ce0 <main+0x274>
+	I2C1->CTLR1 |= I2C_CTLR1_START;
+ bea:	0007d703          	lhu	a4,0(a5)
+	uint32_t status = (uint32_t)I2C1->STAR1 | (uint32_t)(I2C1->STAR2 << 16);
+ bee:	400056b7          	lui	a3,0x40005
+ bf2:	40068693          	addi	a3,a3,1024 # 40005400 <_eusrstack+0x20004c00>
+	I2C1->CTLR1 |= I2C_CTLR1_START;
+ bf6:	10076713          	ori	a4,a4,256
+ bfa:	00e79023          	sh	a4,0(a5)
+	return (status & status_mask) == status_mask; 
+ bfe:	00030737          	lui	a4,0x30
+ c02:	0705                	addi	a4,a4,1 # 30001 <lib_i2c.c.bc9a9e73+0x2cfef>
+	uint32_t status = (uint32_t)I2C1->STAR1 | (uint32_t)(I2C1->STAR2 << 16);
+ c04:	0146d603          	lhu	a2,20(a3)
+ c08:	0186d783          	lhu	a5,24(a3)
+ c0c:	07c2                	slli	a5,a5,0x10
+ c0e:	8fd1                	or	a5,a5,a2
+	return (status & status_mask) == status_mask; 
+ c10:	8ff9                	and	a5,a5,a4
+	while(!i2c_status(I2C_EVENT_MASTER_MODE_SELECT));
+ c12:	fee799e3          	bne	a5,a4,c04 <main+0x198>
+	if(i2c_ret == I2C_OK) { i2c_start(); i2c_ret = i2c_send_addr(I2C_WRITE, dev); }
+ c16:	4505                	li	a0,1
+ c18:	f80ff0ef          	jal	398 <i2c_send_addr.constprop.0>
+	if(i2c_ret == I2C_OK)
+ c1c:	e579                	bnez	a0,cea <main+0x27e>
+		for(int8_t b = dev->regb - 1; b >= 0; b--)
+ c1e:	00a44703          	lbu	a4,10(s0)
+ c22:	177d                	addi	a4,a4,-1
+ c24:	0762                	slli	a4,a4,0x18
+ c26:	8761                	srai	a4,a4,0x18
+ c28:	00371613          	slli	a2,a4,0x3
+ c2c:	400057b7          	lui	a5,0x40005
+ c30:	40078793          	addi	a5,a5,1024 # 40005400 <_eusrstack+0x20004c00>
+ c34:	0e075263          	bgez	a4,d18 <main+0x2ac>
+		if(len > 1) I2C1->CTLR1 |= I2C_CTLR1_ACK;
+ c38:	0007d703          	lhu	a4,0(a5)
+	return (status & status_mask) == status_mask; 
+ c3c:	000306b7          	lui	a3,0x30
+ c40:	0685                	addi	a3,a3,1 # 30001 <lib_i2c.c.bc9a9e73+0x2cfef>
+ c42:	40076713          	ori	a4,a4,1024
+ c46:	00e79023          	sh	a4,0(a5)
+	I2C1->CTLR1 |= I2C_CTLR1_START;
+ c4a:	0007d703          	lhu	a4,0(a5)
+ c4e:	10076713          	ori	a4,a4,256
+ c52:	00e79023          	sh	a4,0(a5)
+	uint32_t status = (uint32_t)I2C1->STAR1 | (uint32_t)(I2C1->STAR2 << 16);
+ c56:	0147d603          	lhu	a2,20(a5)
+ c5a:	0187d703          	lhu	a4,24(a5)
+ c5e:	0742                	slli	a4,a4,0x10
+ c60:	8f51                	or	a4,a4,a2
+	return (status & status_mask) == status_mask; 
+ c62:	8f75                	and	a4,a4,a3
+	while(!i2c_status(I2C_EVENT_MASTER_MODE_SELECT));
+ c64:	fed719e3          	bne	a4,a3,c56 <main+0x1ea>
+		i2c_ret = i2c_send_addr(I2C_READ, dev);
+ c68:	4501                	li	a0,0
+ c6a:	f2eff0ef          	jal	398 <i2c_send_addr.constprop.0>
+	if(i2c_ret == I2C_OK)
+ c6e:	ed35                	bnez	a0,cea <main+0x27e>
+ c70:	4701                	li	a4,0
+			I2C_TIMEOUT_WAIT_FOR(!(I2C1->STAR1 & I2C_STAR1_RXNE), i2c_ret);
+ c72:	400056b7          	lui	a3,0x40005
+ c76:	8626                	mv	a2,s1
+ c78:	40068693          	addi	a3,a3,1024 # 40005400 <_eusrstack+0x20004c00>
+ c7c:	0146d783          	lhu	a5,20(a3)
+ c80:	0407f793          	andi	a5,a5,64
+ c84:	cbe9                	beqz	a5,d56 <main+0x2ea>
+ c86:	4501                	li	a0,0
+			buf[cbyte] = I2C1->DATAR;
+ c88:	400057b7          	lui	a5,0x40005
+ c8c:	4107d603          	lhu	a2,1040(a5) # 40005410 <_eusrstack+0x20004c10>
+ c90:	00470793          	addi	a5,a4,4
+ c94:	c03a                	sw	a4,0(sp)
+ c96:	0038                	addi	a4,sp,8
+ c98:	00e786b3          	add	a3,a5,a4
+ c9c:	fec68e23          	sb	a2,-4(a3)
+			if(i2c_ret != I2C_OK || (i2c_ret = i2c_error()) != I2C_OK) break;
+ ca0:	e529                	bnez	a0,cea <main+0x27e>
+ ca2:	e72ff0ef          	jal	314 <i2c_error>
+ ca6:	e131                	bnez	a0,cea <main+0x27e>
+		while(cbyte < len)
+ ca8:	4702                	lw	a4,0(sp)
+ caa:	4605                	li	a2,1
+ cac:	02c70f63          	beq	a4,a2,cea <main+0x27e>
+			if(cbyte == len - 1) I2C1->CTLR1 &= ~I2C_CTLR1_ACK;
+ cb0:	400057b7          	lui	a5,0x40005
+ cb4:	4007d703          	lhu	a4,1024(a5) # 40005400 <_eusrstack+0x20004c00>
+ cb8:	66c1                	lui	a3,0x10
+ cba:	bff68693          	addi	a3,a3,-1025 # fbff <lib_i2c.c.bc9a9e73+0xcbed>
+ cbe:	8f75                	and	a4,a4,a3
+ cc0:	40e79023          	sh	a4,1024(a5)
+ cc4:	8732                	mv	a4,a2
+ cc6:	b775                	j	c72 <main+0x206>
+		i2c_conf = (FUNCONF_SYSTEM_CORE_CLOCK / (3 * dev->clkr)) & I2C_CKCFGR_CCR;
+ cc8:	02dc7537          	lui	a0,0x2dc7
+ ccc:	95be                	add	a1,a1,a5
+ cce:	c0050513          	addi	a0,a0,-1024 # 2dc6c00 <lib_i2c.c.bc9a9e73+0x2dc3bee>
+ cd2:	bd6ff0ef          	jal	a8 <__hidden___udivsi3>
+ cd6:	14fd                	addi	s1,s1,-1
+ cd8:	8d65                	and	a0,a0,s1
+		i2c_conf |= I2C_CKCFGR_FS;
+ cda:	77e1                	lui	a5,0xffff8
+ cdc:	8d5d                	or	a0,a0,a5
+ cde:	bda5                	j	b56 <main+0xea>
+	I2C_TIMEOUT_WAIT_FOR((I2C1->STAR2 & I2C_STAR2_BUSY), i2c_ret);
+ ce0:	fff68713          	addi	a4,a3,-1
+ ce4:	ea85                	bnez	a3,d14 <main+0x2a8>
+	i2c_err_t i2c_err = i2c_error();
+ ce6:	e2eff0ef          	jal	314 <i2c_error>
+	I2C1->CTLR1 |= I2C_CTLR1_STOP;
+ cea:	400057b7          	lui	a5,0x40005
+ cee:	4007d703          	lhu	a4,1024(a5) # 40005400 <_eusrstack+0x20004c00>
+		uint8_t buf[2];
+
+		i2c_read_reg(&dev, 0x8b, buf, 2); // Read the Output Voltage register
+
+		uint32_t raw_data = (buf[1] << 8) | buf[0];
+		printf("Raw data: %x \n", raw_data);
+ cf2:	6505                	lui	a0,0x1
+ cf4:	e2c50513          	addi	a0,a0,-468 # e2c <EXTI7_0_IRQHandler+0xbe>
+ cf8:	20076713          	ori	a4,a4,512
+ cfc:	40e79023          	sh	a4,1024(a5)
+ d00:	00815583          	lhu	a1,8(sp)
+ d04:	31d9                	jal	9ca <printf>
+
+
+		Delay_Ms( 100 );
+ d06:	00494537          	lui	a0,0x494
+ d0a:	e0050513          	addi	a0,a0,-512 # 493e00 <lib_i2c.c.bc9a9e73+0x490dee>
+ d0e:	d34ff0ef          	jal	242 <DelaySysTick>
+	while(1) {
+ d12:	b5c1                	j	bd2 <main+0x166>
+	I2C_TIMEOUT_WAIT_FOR((I2C1->STAR2 & I2C_STAR2_BUSY), i2c_ret);
+ d14:	86ba                	mv	a3,a4
+ d16:	b5e9                	j	be0 <main+0x174>
+			uint8_t reg_byte = (reg >> (8 * b)) & 0xFF;
+ d18:	08b00693          	li	a3,139
+ d1c:	00c6d6b3          	srl	a3,a3,a2
+			I2C1->DATAR = reg_byte;
+ d20:	06c2                	slli	a3,a3,0x10
+ d22:	82c1                	srli	a3,a3,0x10
+ d24:	00d79823          	sh	a3,16(a5)
+			I2C_TIMEOUT_WAIT_FOR(!(I2C1->STAR1 & I2C_STAR1_TXE), i2c_ret);
+ d28:	85a6                	mv	a1,s1
+ d2a:	0147d683          	lhu	a3,20(a5)
+ d2e:	0806f693          	andi	a3,a3,128
+ d32:	ce89                	beqz	a3,d4c <main+0x2e0>
+ d34:	c032                	sw	a2,0(sp)
+ d36:	c23a                	sw	a4,4(sp)
+			if(i2c_ret != I2C_OK || (i2c_ret = i2c_error()) != I2C_OK) break;
+ d38:	ddcff0ef          	jal	314 <i2c_error>
+ d3c:	4602                	lw	a2,0(sp)
+ d3e:	1661                	addi	a2,a2,-8 # 1ffff8 <lib_i2c.c.bc9a9e73+0x1fcfe6>
+ d40:	f54d                	bnez	a0,cea <main+0x27e>
+ d42:	4712                	lw	a4,4(sp)
+ d44:	177d                	addi	a4,a4,-1
+		for(int8_t b = dev->regb - 1; b >= 0; b--)
+ d46:	0762                	slli	a4,a4,0x18
+ d48:	8761                	srai	a4,a4,0x18
+ d4a:	b5cd                	j	c2c <main+0x1c0>
+			I2C_TIMEOUT_WAIT_FOR(!(I2C1->STAR1 & I2C_STAR1_TXE), i2c_ret);
+ d4c:	fff58693          	addi	a3,a1,-1
+ d50:	d9d9                	beqz	a1,ce6 <main+0x27a>
+ d52:	85b6                	mv	a1,a3
+ d54:	bfd9                	j	d2a <main+0x2be>
+			I2C_TIMEOUT_WAIT_FOR(!(I2C1->STAR1 & I2C_STAR1_RXNE), i2c_ret);
+ d56:	fff60793          	addi	a5,a2,-1
+ d5a:	ea01                	bnez	a2,d6a <main+0x2fe>
+ d5c:	c03a                	sw	a4,0(sp)
+	i2c_err_t i2c_err = i2c_error();
+ d5e:	db6ff0ef          	jal	314 <i2c_error>
+	if(i2c_err == I2C_OK) i2c_err = I2C_ERR_BUSY;
+ d62:	4702                	lw	a4,0(sp)
+ d64:	f115                	bnez	a0,c88 <main+0x21c>
+ d66:	4515                	li	a0,5
+ d68:	b705                	j	c88 <main+0x21c>
+ d6a:	863e                	mv	a2,a5
+ d6c:	bf01                	j	c7c <main+0x210>
+
+00000d6e <EXTI7_0_IRQHandler>:
+{
+ d6e:	7179                	addi	sp,sp,-48
+ d70:	ce2a                	sw	a0,28(sp)
+	printf("Interrupt triggered\n");
+ d72:	6505                	lui	a0,0x1
+ d74:	e3c50513          	addi	a0,a0,-452 # e3c <EXTI7_0_IRQHandler+0xce>
+{
+ d78:	c63a                	sw	a4,12(sp)
+ d7a:	d606                	sw	ra,44(sp)
+ d7c:	d416                	sw	t0,40(sp)
+ d7e:	d21a                	sw	t1,36(sp)
+ d80:	d01e                	sw	t2,32(sp)
+ d82:	ca32                	sw	a2,20(sp)
+ d84:	c836                	sw	a3,16(sp)
+ d86:	cc2e                	sw	a1,24(sp)
+ d88:	c43e                	sw	a5,8(sp)
+	printf("Interrupt triggered\n");
+ d8a:	318d                	jal	9ec <puts>
+		uint8_t buf[2] = {setpoint & 0xFF, (setpoint >> 8) & 0xFF};
+ d8c:	6789                	lui	a5,0x2
+ d8e:	80078793          	addi	a5,a5,-2048 # 1800 <ch32fun.c.74e13416+0x78>
+		i2c_write_reg(&dev, 0x21, buf, 2); // Write the Output Voltage register
+ d92:	0048                	addi	a0,sp,4
+		uint8_t buf[2] = {setpoint & 0xFF, (setpoint >> 8) & 0xFF};
+ d94:	00f11223          	sh	a5,4(sp)
+		i2c_write_reg(&dev, 0x21, buf, 2); // Write the Output Voltage register
+ d98:	f3cff0ef          	jal	4d4 <i2c_write_reg.constprop.0>
+		Delay_Ms(5);
+ d9c:	0003b537          	lui	a0,0x3b
+ da0:	98050513          	addi	a0,a0,-1664 # 3a980 <lib_i2c.c.bc9a9e73+0x3796e>
+ da4:	c9eff0ef          	jal	242 <DelaySysTick>
+		uint8_t buf2[2] = {setpoint & 0xFF, (setpoint >> 8) & 0xFF};
+ da8:	6585                	lui	a1,0x1
+		i2c_write_reg(&dev, 0x21, buf2, 2); // Write the Output Voltage register
+ daa:	850a                	mv	a0,sp
+		uint8_t buf2[2] = {setpoint & 0xFF, (setpoint >> 8) & 0xFF};
+ dac:	00b11023          	sh	a1,0(sp)
+		i2c_write_reg(&dev, 0x21, buf2, 2); // Write the Output Voltage register
+ db0:	f24ff0ef          	jal	4d4 <i2c_write_reg.constprop.0>
+		printf("Setpoint written: %x\n", setpoint);
+ db4:	6505                	lui	a0,0x1
+ db6:	6585                	lui	a1,0x1
+ db8:	e5050513          	addi	a0,a0,-432 # e50 <EXTI7_0_IRQHandler+0xe2>
+ dbc:	3139                	jal	9ca <printf>
+	Delay_Ms(100);
+ dbe:	00494537          	lui	a0,0x494
+ dc2:	e0050513          	addi	a0,a0,-512 # 493e00 <lib_i2c.c.bc9a9e73+0x490dee>
+ dc6:	c7cff0ef          	jal	242 <DelaySysTick>
+	EXTI->INTFR = EXTI_Line5;
+ dca:	400107b7          	lui	a5,0x40010
+ dce:	40078793          	addi	a5,a5,1024 # 40010400 <_eusrstack+0x2000fc00>
+ dd2:	02000713          	li	a4,32
+ dd6:	cbd8                	sw	a4,20(a5)
+}
+ dd8:	50b2                	lw	ra,44(sp)
+ dda:	52a2                	lw	t0,40(sp)
+ ddc:	5312                	lw	t1,36(sp)
+ dde:	5382                	lw	t2,32(sp)
+ de0:	4572                	lw	a0,28(sp)
+ de2:	45e2                	lw	a1,24(sp)
+ de4:	4652                	lw	a2,20(sp)
+ de6:	46c2                	lw	a3,16(sp)
+ de8:	4732                	lw	a4,12(sp)
+ dea:	47a2                	lw	a5,8(sp)
+ dec:	6145                	addi	sp,sp,48
+ dee:	30200073          	mret
+ df2:	0000                	unimp
+ df4:	000a                	c.slli	zero,0x2
+ df6:	0000                	unimp
+ df8:	6e49                	lui	t3,0x12
+ dfa:	6574                	.insn	2, 0x6574
+ dfc:	7272                	.insn	2, 0x7272
+ dfe:	7075                	c.lui	zero,0xffffd
+ e00:	2074                	.insn	2, 0x2074
+ e02:	6e69                	lui	t3,0x1a
+ e04:	7469                	lui	s0,0xffffa
+ e06:	6169                	addi	sp,sp,208
+ e08:	696c                	.insn	2, 0x696c
+ e0a:	00006573          	.insn	4, 0x6573
+ e0e:	0000                	unimp
+ e10:	6146                	.insn	2, 0x6146
+ e12:	6c69                	lui	s8,0x1a
+ e14:	6465                	lui	s0,0x19
+ e16:	7420                	.insn	2, 0x7420
+ e18:	6e69206f          	j	934fe <lib_i2c.c.bc9a9e73+0x904ec>
+ e1c:	7469                	lui	s0,0xffffa
+ e1e:	7420                	.insn	2, 0x7420
+ e20:	6568                	.insn	2, 0x6568
+ e22:	4920                	lw	s0,80(a0)
+ e24:	4332                	lw	t1,12(sp)
+ e26:	4220                	lw	s0,64(a2)
+ e28:	7375                	lui	t1,0xffffd
+ e2a:	0000                	unimp
+ e2c:	6152                	.insn	2, 0x6152
+ e2e:	61642077          	.insn	4, 0x61642077
+ e32:	6174                	.insn	2, 0x6174
+ e34:	203a                	.insn	2, 0x203a
+ e36:	7825                	lui	a6,0xfffe9
+ e38:	0a20                	addi	s0,sp,280
+ e3a:	0000                	unimp
+ e3c:	6e49                	lui	t3,0x12
+ e3e:	6574                	.insn	2, 0x6574
+ e40:	7272                	.insn	2, 0x7272
+ e42:	7075                	c.lui	zero,0xffffd
+ e44:	2074                	.insn	2, 0x2074
+ e46:	7274                	.insn	2, 0x7274
+ e48:	6769                	lui	a4,0x1a
+ e4a:	65726567          	.insn	4, 0x65726567
+ e4e:	0064                	addi	s1,sp,12
+ e50:	70746553          	.insn	4, 0x70746553
+ e54:	746e696f          	jal	s2,e759a <lib_i2c.c.bc9a9e73+0xe4588>
+ e58:	7720                	.insn	2, 0x7720
+ e5a:	6972                	.insn	2, 0x6972
+ e5c:	7474                	.insn	2, 0x7474
+ e5e:	6e65                	lui	t3,0x19
+ e60:	203a                	.insn	2, 0x203a
+ e62:	7825                	lui	a6,0xfffe9
+ e64:	000a                	c.slli	zero,0x2
+	...
